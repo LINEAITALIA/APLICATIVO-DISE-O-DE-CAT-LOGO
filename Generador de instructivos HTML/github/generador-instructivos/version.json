@@ -1,16 +1,9 @@
 {
-  "version": "4.9.6",
+  "version": "4.10.4",
   "minVersion": "4.0.0",
-  "url": "https://github.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/tree/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos",
+  "url": "https://github.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/raw/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.4.html",
   "notes": [
-    "Instructivo 3D: las notas «Importante» se ven sobre la animación (se abren solas la primera vez y luego quedan como etiqueta pequeña que no tapa) y van arriba en el panel.",
-    "Conjuntos con un solo STEP: herrajes con el mismo nombre en distintos muebles ya no se mezclan; cada uno lleva entre corchetes su mueble (p. ej. «PERNO MINIFIX CHINO [2210-D]»).",
-    "Composer: botón «Borrar STEP» para empezar desde cero.",
-    "Ayuda: los 11 videos se volvieron a grabar con la versión actual.",
-    "Hoja de datos: si las piezas o herrajes no caben, se agrega sola una hoja «Datos (continuación)»; los números no cambian.",
-    "Composer: «Separar copias» reparte las copias de una pieza o herraje en grupos (cada grupo es otro renglón de la lista).",
-    "Cámaras con sus dos ángulos: Frontal / Trasera, Derecha / Izquierda, Superior / Inferior.",
-    "Tutoriales: te llevan solos a la ventana y pestaña de cada paso.",
-    "Generador 3D: los módulos ahora son pestañas, como en el impreso y el Composer."
+    "¿Se descarga la versión anterior? Ábrelo en una ventana de incógnito (Ctrl+Shift+N) con este link: https://github.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/raw/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.4.html",
+    "Versión 4.10.4."
   ]
 }
