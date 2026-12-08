@@ -99,7 +99,7 @@ const CONFIG = Object.assign({
   DRIVE_URL: 'PEGA-AQUI-LA-DIRECCION-DEL-INTERMEDIARIO'
 }, (typeof window !== 'undefined' && window.CONFIG_APLICATIVO) || {});
 /* C2. Versión del aplicativo: cambia con cada actualización */
-const VERSION_APP = '2026.12.04';
+const VERSION_APP = '2026.12.08';
 const BUCKET_IMAGENES = 'ing-imagenes';
 const driveListo = () => /^https:\/\/script\.google\.com\//.test(CONFIG.DRIVE_URL);
 const LOGO_LINEA_ITALIA = 'data:image/png;base64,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'; // logo completo en negro; en modo oscuro se invierte a blanco
@@ -469,6 +469,71 @@ const DataService = {
     return Number(data || 0);
   },
   async marcarPrototipoCortado(id, nota) { const { data } = await ejecutar(SB.rpc('ing_marcar_prototipo_cortado', { p_prototipo: id, p_nota: String(nota || '').trim() || null })); return data; },
+  /* ---------- Folios ---------- */
+  async listarFolios(busqueda) {
+    let q = SB.from('ing_v_folios').select('*').order('updated_at', { ascending: false }).limit(60);
+    const t = String(busqueda || '').trim().replace(/[,()"*\\%]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t) q = q.or(`folio.ilike.*${t}*,descripcion.ilike.*${t}*,sku_clave.ilike.*${t}*`);
+    const { data } = await ejecutar(q);
+    return (data || []).map(f => ({ ...f, id: Number(f.id), sku_base_id: f.sku_base_id == null ? null : Number(f.sku_base_id), piezas_propias: Number(f.piezas_propias || 0) }));
+  },
+  async piezasFolio(id) {
+    const { data } = await ejecutar(SB.from('ing_v_folio_piezas').select('*').eq('folio_id', id).order('id'));
+    return (data || []).map(p => ({ ...p, id: Number(p.id), documento_id: p.documento_id == null ? null : Number(p.documento_id), tipo_documento_id: Number(p.tipo_documento_id),
+      area_id: Number(p.area_id), tipo_orden: Number(p.tipo_orden || 0), cantidad: Number(p.cantidad || 1) }));
+  },
+  async skuPorClave(clave) {
+    const c = normalizarClave(clave); if (!c) return null;
+    const enCache = vivosSkus().find(x => normalizarClave(x.clave) === c); if (enCache) return enCache;
+    const { data } = await ejecutar(SB.from('ing_skus').select('id,clave,descripcion').eq('clave', c).is('deleted_at', null).maybeSingle());
+    return data ? { ...data, id: Number(data.id) } : null;
+  },
+  async guardarFolio(id, d) {
+    exigirPermiso('subir_documentos');
+    const { data } = await ejecutar(SB.rpc('ing_guardar_folio', { p_id: id || null, p_folio: String(d.folio || '').trim(), p_sku_base: d.sku_base_id || null, p_descripcion: String(d.descripcion || '').trim() || null }));
+    return Number(data);
+  },
+  /* Un archivo que ya está guardado (en este u otro folio) no se vuelve a subir: se reconoce por su huella */
+  async subirPiezaFolio(folio, { archivo, tipo, accion, documento_id = null, pieza, cantidad }) {
+    exigirPermiso('subir_documentos');
+    const err = validarArchivoDocumento(archivo, tipo); if (err) throw new ErrorApi(err, { tipo: 'validacion' });
+    const bytes = new Uint8Array(await archivo.arrayBuffer()), sha = await sha256Bytes(bytes);
+    let reg = (await ejecutar(SB.rpc('ing_archivo_folio_por_sha', { p_sha256: sha }))).data, nuevo = false;
+    if (!reg) {
+      const comprimido = pako.gzip(bytes, { level: 9 });
+      const subida = await llamarDrive('subir', { contenido: aBase64(comprimido), nombre: archivo.name, nombre_drive: `${nombreSeguroWindows(pieza)}.${extensionDe(archivo.name)}`,
+        carpetas: ['Folios', String(folio.folio).slice(0, 100), tipo.nombre], pieza });
+      reg = (await ejecutar(SB.rpc('ing_registrar_archivo_folio', { p_sha256: sha, p_drive_id: subida.drive_id, p_nombre_original: archivo.name, p_tamano: archivo.size,
+        p_tamano_guardado: subida.tamano_guardado || comprimido.length })).catch(e => { llamarDrive('borrar', { drive_ids: [subida.drive_id] }).catch(() => {}); throw e; })).data;
+      if (reg.drive_id !== subida.drive_id) llamarDrive('borrar', { drive_ids: [subida.drive_id] }).catch(() => {}); // alguien subió el mismo archivo al mismo tiempo
+      else nuevo = true;
+    }
+    try {
+      const { data } = await ejecutar(SB.rpc('ing_guardar_pieza_folio', { p_folio: folio.id, p_accion: accion, p_documento: documento_id, p_tipo: tipo.id, p_pieza: pieza,
+        p_cantidad: Number(cantidad) || 1, p_archivo: Number(reg.id) }));
+      if (data && data.liberado) llamarDrive('borrar', { drive_ids: [data.liberado] }).catch(() => {});
+    } catch (e) {
+      if (nuevo) SB.rpc('ing_liberar_archivo_folio', { p_archivo: Number(reg.id) }).then(r => { if (r && r.data) llamarDrive('borrar', { drive_ids: [r.data] }).catch(() => {}); }, () => {});
+      throw e;
+    }
+    return { reutilizado: !nuevo };
+  },
+  async quitarPiezaBaseFolio(folio, d) {
+    exigirPermiso('subir_documentos');
+    const { data } = await ejecutar(SB.rpc('ing_guardar_pieza_folio', { p_folio: folio.id, p_accion: 'quita', p_documento: d.id, p_tipo: d.tipo_documento_id, p_pieza: null, p_cantidad: null, p_archivo: null }));
+    if (data && data.liberado) llamarDrive('borrar', { drive_ids: [data.liberado] }).catch(() => {});
+  },
+  async deshacerPiezaFolio(id) {
+    exigirPermiso('subir_documentos');
+    const { data } = await ejecutar(SB.rpc('ing_quitar_pieza_folio', { p_id: id }));
+    if (data) llamarDrive('borrar', { drive_ids: [data] }).catch(() => {});
+  },
+  async eliminarFolio(id) {
+    exigirPermiso('administrar');
+    const { data } = await ejecutar(SB.rpc('ing_eliminar_folio', { p_id: id }));
+    if (data && data.length) llamarDrive('borrar', { drive_ids: data }).catch(() => {});
+  },
+  async bytesFolio(p) { const res = await llamarDrive('descargar', { drive_id: p.drive_id }); return pako.ungzip(deBase64(res.contenido)); },
   async bytesPrototipo(a) { const res = await llamarDrive('descargar', { drive_id: a.drive_id }); return pako.ungzip(deBase64(res.contenido)); },
   async listarSolicitudes() {
     try { return await leerTodo(() => SB.from('ing_v_solicitudes').select('*').order('created_at', { ascending: false }).order('id', { ascending: false })); }
@@ -1159,6 +1224,7 @@ const estado = {
   obs: { lista: null, filtro: 'abiertas', vistas: null, busqueda: '' },
   solicitudes: { lista: null, conocidas: null },
   proto: { datos: null, conocidos: null, filtro: 'mios', filtroEstado: 'pendiente', seleccion: new Set() },
+  folios: { lista: null, error: null, cargando: false, instalado: true, busqueda: '', abiertos: new Set(), detalle: {}, pedido: 0, lote: null, descargando: null },
   corte: { cargando: false, error: null, datos: null, filtros: { busqueda: '', tipo_id: '' }, descargas: null, verificacion: null, descargando: null, lote: null, espacio: null },
   doctec: { cargando: false, error: null, datos: null, porSku: new Map(), na: new Set(), filtros: { busqueda: '', tipo_id: '', estado: 'todos', descontinuados: false } },
   mp: { cargando: false, error: null, datos: null, instalado: true, filtros: { busqueda: '', categoria: '', estado: 'todos', obsoletos: false } },
@@ -1271,6 +1337,7 @@ async function cerrarSesion() {
     obs: { lista: null, filtro: 'abiertas', vistas: null },
     solicitudes: { lista: null, conocidas: null },
     proto: { datos: null, conocidos: null, filtro: 'mios', filtroEstado: 'pendiente', seleccion: new Set() },
+    folios: { lista: null, error: null, cargando: false, instalado: true, busqueda: '', abiertos: new Set(), detalle: {}, pedido: 0, lote: null, descargando: null },
     skus: { cargando: false, error: null, datos: null, entregables: [], filtros: { ...FILTROS_SKUS_INICIALES }, celdaGuardando: null },
     tablero: { cargando: false, error: null, datos: null },
     historial: { cargando: false, error: null, datos: null, total: 0, usuarios: [], filtros: { ...FILTROS_HISTORIAL_INICIALES }, limite: 50, exportando: false },
@@ -1411,11 +1478,16 @@ function registrarError(mensaje, contexto) {
 }
 window.addEventListener('error', ev => registrarError(ev.message, 'error de página'));
 window.addEventListener('unhandledrejection', ev => registrarError(ev.reason && ev.reason.message || String(ev.reason), 'promesa'));
-function agregarAviso(tipo, texto) {
-  if (tipo === 'error') registrarError(texto, `aviso · ${estado.vista || ''}`);
+function agregarAviso(tipo, texto, { registrar = true } = {}) {
+  if (tipo === 'error' && registrar) registrarError(texto, `aviso · ${estado.vista || ''}`);
   const id = siguienteAviso++;
   estado.avisos.push({ id, tipo, texto }); render();
   setTimeout(() => cerrarAviso(id), tipo === 'error' ? 7000 : 4000);
+}
+/* Cuando fallan archivos de una subida, en Errores recientes queda el motivo de cada uno (no solo cuántos) */
+function registrarFallasSubida(contexto, titulo, errores) {
+  if (!errores || !errores.length) return;
+  registrarError(`${titulo}: no se ${errores.length === 1 ? 'subió 1 archivo' : `subieron ${errores.length} archivos`}. ${errores.join(' | ')}`, contexto);
 }
 function cerrarAviso(id) { estado.avisos = estado.avisos.filter(a => a.id !== id); render(); }
 
@@ -1428,6 +1500,7 @@ function cargarVista() {
   else if (estado.vista === 'corte') cargarCorte();
   else if (estado.vista === 'observaciones') { cargarObservacionesGlobal(); DataService.indicadores().then(d => { estado.indicadores = d; render(); }); }
   else if (estado.vista === 'prototipos') cargarPrototipos();
+  else if (estado.vista === 'folios') cargarFolios();
   else if (estado.vista === 'documentacion') cargarDocumentacion();
   else if (estado.vista === 'materia') cargarMateria();
   else if (estado.vista === 'admin') { if (puede(estado.sesion.rol_id, 'administrar')) cargarAdmin(); else render(); }
@@ -2353,9 +2426,10 @@ function erroresFilaProto(f) {
   return { ...datosNomenValidos(f.datos || {}, atributo), ...fueraDeLista(f.datos || {}, atributo) };
 }
 function tipoPorExtension(nombre) { const ext = extensionDe(nombre); return DataService.catalogosCorte().tipos.filter(t => t.activo && String(t.extensiones || '').split(/[,\s]+/).includes(ext)); }
-function abrirModalPrototipo() {
-  estado.modal = { tipo: 'prototipo', nombre: '', descripcion: '', fecha: '', filas: [], fase: 'datos', hecho: 0, total: 0, errores: [], error: null, enviando: false, arrastrando: false };
-  enfocarDespues = 'pr-nombre'; render();
+function abrirModalPrototipo(p = null) { // con p: agregar piezas a ese prototipo (pendiente y creado por quien lo abre)
+  estado.modal = { tipo: 'prototipo', nombre: p ? p.nombre : '', descripcion: '', fecha: '', filas: [], fase: 'datos', hecho: 0, total: 0, errores: [], error: null, enviando: false, arrastrando: false,
+    protoId: p ? p.id : null, agregar: !!p };
+  enfocarDespues = p ? null : 'pr-nombre'; render();
 }
 function agregarArchivosProto(lista) {
   const m = estado.modal;
@@ -2384,14 +2458,18 @@ async function guardarPrototipo() {
       catch (e) { m.errores.push(`${f.archivo.name}: ${e.message}`); fallidas.push(f); }
       m.hecho++; render();
     });
-    if (m.espec && !m.especSubida) { // la especificación es opcional: si falla, el prototipo sigue y se puede agregar desde su tarjeta
+    if (m.espec && !m.especSubida && !m.agregar) { // la especificación es opcional: si falla, el prototipo sigue y se puede agregar desde su tarjeta
       try { await DataService.subirArchivoPrototipo(proto, tipoEspecificacion(), m.espec, 'ESPECIFICACION', 1); m.especSubida = true; }
       catch (e) { m.errores.push(`Especificación (${m.espec.name}): ${e.message}. Puedes agregarla desde la tarjeta del prototipo.`); }
     }
     m.fallidas = fallidas;
     m.fase = 'listo'; m.enviando = false;
     if (!m.errores.length) setTimeout(() => { if (estado.modal === m) { estado.modal = null; render(); } }, 1900);
-    agregarAviso(m.errores.length ? 'error' : 'exito', m.errores.length ? `Prototipo creado, pero ${m.errores.length} archivos no se subieron.` : `Prototipo ${proto.nombre} enviado a corte. Los operadores de cada área recibirán el aviso.`);
+    registrarFallasSubida('prototipos', `Prototipo ${proto.nombre}`, m.errores);
+    const subidas = m.total - fallidas.length;
+    agregarAviso(m.errores.length ? 'error' : 'exito', m.errores.length
+      ? `${m.agregar ? `${subidas === 1 ? 'Se agregó 1 pieza' : `Se agregaron ${subidas} piezas`} a ${proto.nombre}` : 'Prototipo creado'}, pero ${m.errores.length === 1 ? '1 archivo no se subió' : `${m.errores.length} archivos no se subieron`}. El motivo de cada uno está en la ventana.`
+      : m.agregar ? `Se ${subidas === 1 ? 'agregó 1 pieza' : `agregaron ${subidas} piezas`} a ${proto.nombre}. Las áreas de esas piezas recibirán el aviso.` : `Prototipo ${proto.nombre} enviado a corte. Los operadores de cada área recibirán el aviso.`, { registrar: false });
     await cargarPrototipos();
   } catch (e) { m.error = e.message; m.enviando = false; m.fase = 'datos'; }
   render();
@@ -2457,6 +2535,391 @@ function ListaArchivosProto(p, archivos) {
     !a.archivo_borrado ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => descargarArchivoProto(p, a) }, icono('descarga', 'w-3.5 h-3.5'), 'Descargar') : null)));
 }
 /* Ingenieros: pestaña Prototipos */
+/* =====================================================================
+   FOLIOS: variantes de un mueble de línea (SKU base) o muebles nuevos.
+   Del folio solo se guardan sus piezas propias (reemplazos, piezas nuevas y piezas que no lleva);
+   las demás se heredan vigentes del SKU base: si el SKU tiene una reingeniería, el folio corta con lo nuevo.
+   ===================================================================== */
+const puedeEditarFolios = () => puede(estado.sesion.rol_id, 'subir_documentos');
+const prefijoFolio = fo => `FOLIO-${limpiarNombrePieza(fo.folio) || fo.id}`;
+const claveNombresFolio = fo => fo.sku_clave || prefijoFolio(fo); // las piezas se nombran como las del SKU base (o con el folio, si es mueble nuevo)
+function segmentoNombre(pieza) { const t = String(pieza || '').toUpperCase(); const i = t.lastIndexOf('_'); return limpiarNombrePieza(i >= 0 ? t.slice(i + 1) : t); }
+async function cargarFolios({ silencioso = false } = {}) {
+  const f = estado.folios, esOp = estado.sesion.rol_id === ROLES.OPERADOR, q = f.busqueda.trim();
+  const pedido = ++f.pedido;
+  if (esOp && !q) { f.lista = []; f.error = null; f.cargando = false; render(); return; } // el operador busca por número
+  if (!silencioso || !f.lista) { f.cargando = true; render(); }
+  try {
+    const lista = await DataService.listarFolios(q);
+    if (pedido !== f.pedido) return;
+    f.lista = lista; f.error = null; f.instalado = true;
+    const abrir = esOp && lista.length === 1 ? [lista[0]] : lista.filter(x => f.abiertos.has(x.id));
+    abrir.forEach(x => { if (!f.detalle[x.id] || f.abiertos.has(x.id)) cargarDetalleFolio(x, { silencioso: true }); });
+  } catch (e) {
+    if (pedido !== f.pedido) return;
+    if (/ing_v_folios|does not exist|schema cache/i.test(e.message || '')) { f.instalado = false; f.error = 'Falta ejecutar actualizacion_folios.sql en Supabase.'; }
+    else f.error = e.message;
+  } finally { if (pedido === f.pedido) { f.cargando = false; render(); } }
+}
+async function cargarDetalleFolio(fo, { silencioso = false } = {}) {
+  const f = estado.folios, previo = f.detalle[fo.id];
+  if (!silencioso || !previo) { f.detalle[fo.id] = { ...(previo || {}), cargando: true, error: null }; render(); }
+  try {
+    const [piezas, base] = await Promise.all([DataService.piezasFolio(fo.id),
+      fo.sku_base_id ? DataService.listarDocumentos({ sku_id: fo.sku_base_id, categoria: 'corte' }) : Promise.resolve([])]);
+    f.detalle[fo.id] = { piezas, base: base.filter(d => d.categoria !== 'tecnica'), cargando: false, error: null };
+  } catch (e) { f.detalle[fo.id] = { ...(f.detalle[fo.id] || {}), cargando: false, error: e.message }; }
+  if (estado.modal && estado.modal.tipo === 'folioPiezas' && estado.modal.folio.id === fo.id && f.detalle[fo.id].base) { estado.modal.base = f.detalle[fo.id].base; }
+  render();
+}
+/* Lo que se corta del folio: piezas del SKU base (heredadas o reemplazadas), piezas propias, y las que no lleva */
+function paqueteFolio(fo, det) {
+  const porDoc = new Map(det.piezas.filter(p => p.documento_id).map(p => [p.documento_id, p])), items = [];
+  for (const d of det.base) {
+    const p = porDoc.get(d.id); porDoc.delete(d.id);
+    if (!p) items.push({ clase: 'heredada', d, nombre: d.pieza, tipo_nombre: d.tipo_nombre, tipo_orden: Number(d.tipo_orden || 0) });
+    else items.push({ clase: p.accion === 'quita' ? 'quitada' : 'reemplazada', d, p, nombre: p.accion === 'quita' ? d.pieza : p.pieza, tipo_nombre: d.tipo_nombre, tipo_orden: Number(d.tipo_orden || 0) });
+  }
+  for (const p of porDoc.values()) // la pieza original ya no está en el SKU base (se retiró en una reingeniería)
+    items.push({ clase: p.accion === 'quita' ? 'quitada' : 'reemplazada', p, huerfana: true, nombre: p.accion === 'quita' ? (p.pieza_original || p.pieza) : p.pieza, tipo_nombre: p.tipo_nombre, tipo_orden: p.tipo_orden });
+  for (const p of det.piezas.filter(p => p.accion === 'agrega')) items.push({ clase: 'propia', p, nombre: p.pieza, tipo_nombre: p.tipo_nombre, tipo_orden: p.tipo_orden });
+  return items.filter(it => !(it.huerfana && it.clase === 'quitada'))
+    .sort((a, b) => (a.tipo_orden - b.tipo_orden) || String(a.tipo_nombre).localeCompare(String(b.tipo_nombre), 'es') || compararNatural(a.nombre, b.nombre));
+}
+const archivoDelFolio = it => it.p && it.clase !== 'quitada';
+const nombreItemFolio = (fo, it) => archivoDelFolio(it)
+  ? `${prefijoFolio(fo)}_${nombreSeguroWindows(it.p.pieza)}.${extensionDe(it.p.nombre_original) || 'dat'}`
+  : `${prefijoFolio(fo)}_${nombreDescargaDocumento(it.d)}`;
+const bytesItemFolio = (it, opciones) => archivoDelFolio(it) ? DataService.bytesFolio(it.p) : DataService.bytesDocumento(it.d, opciones);
+async function descargarItemFolio(fo, it) {
+  const f = estado.folios, clave = `${fo.id}:${it.clase}:${(it.p || it.d).id}`;
+  if (f.descargando) return;
+  f.descargando = clave; render();
+  try { guardarArchivo(await bytesItemFolio(it), nombreItemFolio(fo, it)); }
+  catch (e) { agregarAviso('error', `No se pudo descargar ${it.nombre}. ${e.message}`); }
+  finally { f.descargando = null; render(); }
+}
+async function descargarPaqueteFolio(fo, items) {
+  const f = estado.folios, lista = items.filter(it => it.clase !== 'quitada');
+  if (f.lote || !lista.length) return;
+  if (typeof JSZip === 'undefined') { agregarAviso('error', 'No se pudo preparar el ZIP: revisa tu conexión y recarga la página.'); return; }
+  f.lote = { id: fo.id, hecho: 0, total: lista.length, errores: [] }; render();
+  const zip = new JSZip(), usados = new Set(), cola = [...lista];
+  const trabajador = async () => {
+    while (cola.length) {
+      const it = cola.shift();
+      try {
+        const bytes = await bytesItemFolio(it);
+        let ruta = `${it.tipo_nombre}/${nombreItemFolio(fo, it)}`;
+        for (let n = 2; usados.has(ruta.toLowerCase()); n++) ruta = ruta.replace(/(\.[^.]+)$/, `_${n}$1`);
+        usados.add(ruta.toLowerCase()); zip.file(ruta, bytes);
+      } catch (e) { f.lote.errores.push(`${it.nombre}: ${e.message}`); }
+      f.lote.hecho++; render();
+    }
+  };
+  await Promise.all([trabajador(), trabajador(), trabajador()]);
+  const l = f.lote;
+  if (l.hecho > l.errores.length) guardarArchivo(await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }), `${prefijoFolio(fo)}.zip`);
+  if (l.errores.length) registrarFallasSubida('folios', `Descarga del folio ${fo.folio}`, l.errores);
+  agregarAviso(l.errores.length ? 'error' : 'exito', l.errores.length ? `Se descargaron ${l.total - l.errores.length} de ${l.total} piezas del folio ${fo.folio}; ${l.errores.length} fallaron.` : `Se descargaron las ${l.total} piezas del folio ${fo.folio} en un archivo ZIP.`, { registrar: false });
+  f.lote = null; render();
+}
+function verItemFolio(fo, it) {
+  if (!window.VisorCorte) return;
+  window.VisorCorte.abrir({ nombre: nombreItemFolio(fo, it), subtitulo: `Folio ${fo.folio} · ${it.tipo_nombre}${it.clase === 'heredada' ? ' · del SKU base' : ' · pieza del folio'}`,
+    obtenerBytes: () => bytesItemFolio(it, { registrar: false }) });
+}
+function pedirDeshacerFolio(fo, it) {
+  const texto = it.clase === 'propia' ? `La pieza ${it.nombre} deja de estar en el folio.`
+    : it.clase === 'quitada' ? `El folio vuelve a llevar la pieza ${it.nombre} del SKU base.` : `El folio vuelve a usar la pieza original del SKU base${it.d ? ` (${it.d.pieza})` : ''}.`;
+  abrirConfirmacion({ titulo: `Deshacer el cambio en el folio ${fo.folio}`, mensaje: `${texto} Si el archivo ya no lo usa ningún otro folio, se borra de Drive.`, textoBoton: 'Deshacer',
+    accion: async () => { await DataService.deshacerPiezaFolio(it.p.id); agregarAviso('exito', 'Listo, se deshizo el cambio.'); cargarDetalleFolio(fo, { silencioso: true }); cargarFolios({ silencioso: true }); } });
+}
+function pedirQuitarDeFolio(fo, it) {
+  abrirConfirmacion({ titulo: `El folio ${fo.folio} no lleva esta pieza`, mensaje: `${it.d.pieza} se deja de cortar en este folio. En el SKU base no cambia nada. Se puede deshacer.`, textoBoton: 'No la lleva',
+    accion: async () => { await DataService.quitarPiezaBaseFolio(fo, it.d); agregarAviso('exito', `El folio ${fo.folio} ya no lleva ${segmentoNombre(it.d.pieza) || it.d.pieza}.`); cargarDetalleFolio(fo, { silencioso: true }); cargarFolios({ silencioso: true }); } });
+}
+function pedirEliminarFolio(fo) {
+  abrirConfirmacion({ titulo: `Eliminar el folio ${fo.folio}`, peligro: true, textoBoton: 'Eliminar folio',
+    mensaje: 'Úsalo solo si se dio de alta por error. Se borran el folio y sus piezas propias (los archivos que no use otro folio se borran de Drive). El SKU base no cambia. No se puede deshacer.',
+    accion: async () => { await DataService.eliminarFolio(fo.id); estado.folios.abiertos.delete(fo.id); delete estado.folios.detalle[fo.id]; agregarAviso('exito', `Se eliminó el folio ${fo.folio}.`); cargarFolios({ silencioso: true }); } });
+}
+const ESTILO_CLASE_FOLIO = {
+  heredada: ['Del SKU base', 'bg-[#EEF1F4] text-[#3E4A59] dark:bg-[#222C38] dark:text-[#C3CBD4]'],
+  reemplazada: ['Cambia en el folio', 'bg-[#FFF4DB] text-[#7A4E00] dark:bg-[#3A2F14] dark:text-[#F0D9A0]'],
+  propia: ['Pieza nueva del folio', 'bg-[#E6F0FA] text-[#1E4E79] dark:bg-[#1C2A3A] dark:text-[#9CC5EE]'],
+  quitada: ['No la lleva', 'bg-[#FDECEA] text-[#B42318] dark:bg-[#3A1A17] dark:text-[#F97066]']
+};
+function DetalleFolio(fo) {
+  const f = estado.folios, det = f.detalle[fo.id], esOp = estado.sesion.rol_id === ROLES.OPERADOR, editar = puedeEditarFolios(), esJefe = puede(estado.sesion.rol_id, 'administrar');
+  if (!det || (!det.piezas && det.cargando)) return h('div', { class: 'border-t border-[#E3E7EC] p-4 dark:border-[#26313D]' }, EstadoCargando('Cargando piezas…', 3));
+  if (!det.piezas) return h('div', { class: 'border-t border-[#E3E7EC] p-4 dark:border-[#26313D]' }, EstadoError(det.error || 'No se pudieron cargar las piezas.', () => cargarDetalleFolio(fo)));
+  const items = paqueteFolio(fo, det).filter(it => !esOp || it.clase !== 'quitada'), aCortar = items.filter(it => it.clase !== 'quitada');
+  const cuenta = c => items.filter(it => it.clase === c).length, lote = f.lote && f.lote.id === fo.id ? f.lote : null;
+  const grupos = new Map(); for (const it of items) { if (!grupos.has(it.tipo_nombre)) grupos.set(it.tipo_nombre, []); grupos.get(it.tipo_nombre).push(it); }
+  const avisoDe = it => {
+    if (it.huerfana) return editar ? ['aviso', 'La pieza original ya no está en el SKU base (se retiró). Revisa si el folio todavía la necesita.'] : null;
+    if (it.clase === 'reemplazada' && it.d && it.d.subida_en && new Date(it.d.subida_en) > new Date(it.p.created_at))
+      return editar ? ['aviso', `La pieza original del SKU cambió el ${fechaCorta(it.d.subida_en)}, después de este reemplazo. Revisa que la pieza del folio siga correcta.`] : null;
+    if (it.clase === 'heredada' && it.d.subida_en && new Date(it.d.subida_en) > new Date(fo.created_at))
+      return ['info', `Actualizada en el SKU el ${fechaCorta(it.d.subida_en)}: se corta la versión vigente.`];
+    return null;
+  };
+  const fila = it => {
+    const [etq, clase] = ESTILO_CLASE_FOLIO[it.clase], aviso = avisoDe(it), clave = `${fo.id}:${it.clase}:${(it.p || it.d).id}`;
+    const cantidad = it.p && it.clase !== 'quitada' ? it.p.cantidad : it.d && it.d.cantidad ? Number(it.d.cantidad) : null;
+    const puedeVer = it.clase !== 'quitada' && window.VisorCorte && window.VisorCorte.puedeVer(nombreItemFolio(fo, it)) && (archivoDelFolio(it) ? !!it.p.drive_id : visorDisponible(it.d));
+    return h('li', { class: 'flex flex-wrap items-start gap-x-3 gap-y-1.5 px-3 py-2.5' },
+      h('span', { class: `mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[11px] font-semibold ${clase}` }, etq),
+      h('div', { class: 'min-w-0 flex-1' },
+        h('p', { class: `break-all text-sm font-medium ${it.clase === 'quitada' ? 'text-[#5B6675] line-through dark:text-[#9AA7B6]' : ''}` }, it.nombre),
+        it.clase === 'reemplazada' && it.d ? h('p', { class: 'break-all text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, `Reemplaza a ${it.d.pieza}`) : null,
+        cantidad && it.clase !== 'quitada' ? h('p', { class: 'text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, `${cantidad} ${cantidad === 1 ? 'pieza' : 'piezas'}`) : null,
+        aviso ? h('p', { class: `mt-0.5 flex items-start gap-1 text-xs ${aviso[0] === 'aviso' ? 'font-medium text-[#B26A00] dark:text-[#E0A650]' : 'text-[#1E4E79] dark:text-[#9CC5EE]'}` },
+          icono(aviso[0] === 'aviso' ? 'alerta' : 'reporte', 'mt-px w-3.5 h-3.5 shrink-0'), aviso[1]) : null),
+      h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+        puedeVer ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => verItemFolio(fo, it) }, icono('ojo', 'w-3.5 h-3.5'), 'Ver') : null,
+        it.clase !== 'quitada' ? h('button', { type: 'button', class: CLS.btnChico, disabled: !!f.descargando || !!lote, onClick: () => descargarItemFolio(fo, it) },
+          f.descargando === clave ? Spinner('w-3.5 h-3.5') : icono('descarga', 'w-3.5 h-3.5'), 'Descargar') : null,
+        editar && it.clase === 'heredada' ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => abrirModalPiezasFolio(fo, { documento: it.d }) }, icono('subir', 'w-3.5 h-3.5'), 'Reemplazar') : null,
+        editar && it.clase === 'heredada' ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => pedirQuitarDeFolio(fo, it) }, 'No la lleva') : null,
+        editar && it.clase !== 'heredada' ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => pedirDeshacerFolio(fo, it) }, 'Deshacer') : null));
+  };
+  return h('div', { class: 'border-t border-[#E3E7EC] dark:border-[#26313D]' },
+    h('div', { class: 'flex flex-wrap items-center gap-2 px-4 py-3' },
+      aCortar.length ? h('button', { type: 'button', class: CLS.btnPrimario, disabled: !!lote || !!f.descargando, onClick: () => descargarPaqueteFolio(fo, items) },
+        lote ? [Spinner('w-4 h-4 border-white border-t-transparent'), `Descargando ${lote.hecho} de ${lote.total}…`] : [icono('descarga', 'w-4 h-4'), `Descargar ${esOp ? 'mis piezas' : 'el paquete'} (${aCortar.length})`]) : null,
+      editar ? h('button', { type: 'button', class: CLS.btnSecundario, onClick: () => abrirModalPiezasFolio(fo) }, icono('subir', 'w-4 h-4'), 'Agregar piezas') : null,
+      editar ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => abrirModalFolio(fo) }, icono('editar', 'w-3.5 h-3.5'), 'Editar datos') : null,
+      esJefe ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => pedirEliminarFolio(fo) }, icono('x', 'w-3.5 h-3.5'), 'Eliminar') : null,
+      det.cargando ? Spinner('w-4 h-4') : null,
+      !esOp && items.length ? h('p', { class: 'w-full text-xs text-[#5B6675] dark:text-[#9AA7B6] sm:ml-auto sm:w-auto' },
+        [cuenta('heredada') ? `${cuenta('heredada')} del SKU base` : null, cuenta('reemplazada') ? `${cuenta('reemplazada')} ${cuenta('reemplazada') === 1 ? 'cambia' : 'cambian'}` : null,
+         cuenta('propia') ? `${cuenta('propia')} ${cuenta('propia') === 1 ? 'nueva' : 'nuevas'}` : null, cuenta('quitada') ? `${cuenta('quitada')} que no lleva` : null].filter(Boolean).join(' · ')) : null),
+    !items.length ? h('p', { class: 'px-4 pb-4 text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, esOp ? 'Este folio no tiene piezas de tu área.'
+      : fo.sku_base_id ? 'El SKU base todavía no tiene archivos de corte y el folio no tiene piezas propias.' : 'Este folio todavía no tiene piezas. Presiona Agregar piezas.') : null,
+    [...grupos.entries()].map(([tipo, lista]) => h('div', { class: 'px-4 pb-3' },
+      h('h4', { class: 'mb-1 text-xs font-semibold uppercase tracking-wide text-[#5B6675] dark:text-[#9AA7B6]' }, `${tipo} (${lista.filter(it => it.clase !== 'quitada').length})`),
+      h('ul', { class: 'divide-y divide-[#E3E7EC] rounded-md border border-[#E3E7EC] dark:divide-[#26313D] dark:border-[#26313D]' }, lista.map(fila)))));
+}
+function VistaFolios() {
+  const f = estado.folios, s = estado.sesion, esOp = s.rol_id === ROLES.OPERADOR, editar = puedeEditarFolios(), q = f.busqueda.trim();
+  if (esOp && !s.maquina) return h('section', null, EstadoVacio({ titulo: 'Esta cuenta no tiene máquina asignada', texto: 'Pide al gerente de ingeniería que asigne una máquina a esta cuenta en Administración → Usuarios.', accion: null }));
+  const buscador = h('div', { class: 'relative w-full max-w-xl' },
+    icono('buscar', 'pointer-events-none absolute left-3 top-1/2 w-4 h-4 -translate-y-1/2 text-[#5B6675] dark:text-[#9AA7B6]'),
+    h('input', { id: 'fo-buscar', type: 'search', class: `${CLS.input} pl-9 ${esOp ? 'py-3 text-base' : ''}`, 'aria-label': 'Buscar folio', value: f.busqueda,
+      placeholder: esOp ? 'Número de folio' : 'Número de folio, SKU base o descripción',
+      onInput: ev => { f.busqueda = ev.target.value; conRetraso('folios', () => cargarFolios({ silencioso: true }), 350); } }));
+  let contenido;
+  if (!f.instalado) contenido = EstadoVacio({ titulo: 'Falta instalar los folios', texto: f.error, accion: null });
+  else if (f.error) contenido = EstadoError(f.error, () => cargarFolios());
+  else if (!f.lista) contenido = EstadoCargando('Cargando folios…', 4);
+  else if (esOp && !q) contenido = EstadoVacio({ titulo: 'Escribe el número de folio', texto: 'Aparecerán las piezas de tu área para descargarlas. Las que cambian respecto al mueble de línea vienen marcadas.', accion: null });
+  else if (!f.lista.length) contenido = EstadoVacio(q ? { titulo: 'Ningún folio coincide con la búsqueda', texto: esOp ? 'Revisa el número. Si el folio no aparece, pídeselo a ingeniería.' : 'Revisa el número o da de alta el folio.', accion: null }
+    : { titulo: 'Todavía no hay folios', texto: 'Da de alta el primero con "Nuevo folio".', accion: null });
+  else contenido = h('div', { class: 'space-y-3' }, f.lista.map(fo => {
+    const abierto = f.abiertos.has(fo.id) || (esOp && f.lista.length === 1);
+    const alternar = () => { if (f.abiertos.has(fo.id)) f.abiertos.delete(fo.id); else { f.abiertos.add(fo.id); cargarDetalleFolio(fo, { silencioso: !!f.detalle[fo.id] }); } render(); };
+    return h('article', { class: `${CLS.panel} overflow-hidden` },
+      h('button', { type: 'button', class: 'flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-[#F7F9FA] dark:hover:bg-[#1F2833]', 'aria-expanded': String(abierto), onClick: alternar },
+        icono('chevron', `mt-1 w-4 h-4 shrink-0 text-[#5B6675] transition-transform dark:text-[#9AA7B6] ${abierto ? 'rotate-90' : ''}`),
+        h('div', { class: 'min-w-0 flex-1' },
+          h('div', { class: 'flex flex-wrap items-center gap-2' },
+            h('span', { class: 'text-base font-semibold tabular-nums' }, `Folio ${fo.folio}`),
+            fo.sku_base_id ? h('span', { class: 'rounded bg-[#EEF1F4] px-1.5 py-0.5 text-xs font-medium text-[#3E4A59] dark:bg-[#222C38] dark:text-[#C3CBD4]' }, `SKU base ${fo.sku_clave}`)
+              : h('span', { class: 'rounded bg-[#E6F0FA] px-1.5 py-0.5 text-xs font-medium text-[#1E4E79] dark:bg-[#1C2A3A] dark:text-[#9CC5EE]' }, 'Mueble nuevo')),
+          fo.sku_descripcion ? h('p', { class: 'text-sm text-[#3E4A59] dark:text-[#C3CBD4]' }, fo.sku_descripcion) : null,
+          fo.descripcion ? h('p', { class: 'mt-0.5 text-sm' }, fo.descripcion) : null,
+          !esOp ? h('p', { class: 'mt-0.5 text-xs text-[#5B6675] dark:text-[#9AA7B6]' },
+            `${fo.piezas_propias} ${fo.piezas_propias === 1 ? 'cambio propio' : 'cambios propios'} · actualizado ${fechaCorta(fo.updated_at)}${fo.actualizado_por_nombre ? ` por ${fo.actualizado_por_nombre}` : ''}`) : null)),
+      abierto ? DetalleFolio(fo) : null);
+  }));
+  return h('section', { class: 'space-y-4' },
+    EncabezadoVista('Folios', esOp ? 'Busca el folio por su número y descarga las piezas de tu área.'
+      : 'Variantes de muebles de línea y muebles especiales. Cada folio toma las piezas vigentes de su SKU base y guarda solo lo que cambia.',
+      editar ? h('button', { type: 'button', class: CLS.btnPrimario, onClick: () => abrirModalFolio(null) }, icono('mas'), 'Nuevo folio') : null),
+    f.instalado ? h('div', { class: 'flex flex-wrap items-center gap-3' }, buscador, f.cargando && f.lista ? Spinner('w-4 h-4') : null,
+      !esOp && !q && f.lista && f.lista.length >= 60 ? h('span', { class: 'text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, 'Se muestran los 60 más recientes; busca para ver otros.') : null) : null,
+    contenido);
+}
+/* ---------- Alta y edición del folio ---------- */
+function abrirModalFolio(fo) {
+  estado.modal = { tipo: 'folio', id: fo ? fo.id : null, folio: fo ? fo.folio : '', skuClave: fo && fo.sku_clave ? fo.sku_clave : '', sinBase: !!fo && !fo.sku_base_id,
+    descripcion: fo ? fo.descripcion || '' : '', errores: {}, error: null, enviando: false };
+  enfocarDespues = 'fo-numero'; render();
+}
+async function guardarFolioModal() {
+  const m = estado.modal; if (m.enviando) return;
+  m.errores = {}; m.error = null;
+  if (!String(m.folio).trim()) m.errores.folio = 'Escribe el número de folio.';
+  if (!m.sinBase && !normalizarClave(m.skuClave)) m.errores.sku = 'Escribe la clave del SKU base, o marca que es un mueble nuevo.';
+  if (Object.keys(m.errores).length) { render(); return; }
+  m.enviando = true; render();
+  try {
+    let sku = null;
+    if (!m.sinBase) { sku = await DataService.skuPorClave(m.skuClave); if (!sku) { m.errores.sku = `No existe el SKU ${normalizarClave(m.skuClave)}. Revisa la clave o marca que es un mueble nuevo.`; m.enviando = false; render(); return; } }
+    const nuevo = !m.id, id = await DataService.guardarFolio(m.id, { folio: m.folio, sku_base_id: sku ? sku.id : null, descripcion: m.descripcion });
+    const f = estado.folios; estado.modal = null;
+    agregarAviso('exito', nuevo ? `Se dio de alta el folio ${String(m.folio).trim().toUpperCase()}.` : 'Se guardaron los datos del folio.');
+    if (nuevo) { f.busqueda = ''; f.abiertos.add(id); }
+    delete f.detalle[id];
+    await cargarFolios({ silencioso: true });
+    const fo = (f.lista || []).find(x => x.id === id);
+    if (fo) { await cargarDetalleFolio(fo); if (nuevo) abrirModalPiezasFolio(fo); }
+  } catch (e) {
+    if (estado.modal === m) { m.enviando = false; if (e.tipo === 'duplicado' || /Ya existe el folio/.test(e.message)) m.errores.folio = e.message; else m.error = e.message; }
+  }
+  render();
+}
+function ModalFolio() {
+  const m = estado.modal, sku = !m.sinBase && normalizarClave(m.skuClave) ? vivosSkus().find(x => normalizarClave(x.clave) === normalizarClave(m.skuClave)) : null;
+  const errorDe = k => m.errores[k] ? h('p', { class: CLS.errorCampo, id: `fo-${k}-error` }, m.errores[k]) : null;
+  return h('form', { novalidate: true, onSubmit: ev => { ev.preventDefault(); guardarFolioModal(); } },
+    h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, m.id ? `Editar el folio ${m.folio}` : 'Nuevo folio'),
+    h('p', { class: 'mt-1 text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, m.id ? 'El número y la descripción se pueden corregir. El SKU base solo se puede cambiar si el folio no reemplaza ni quita piezas del SKU actual.'
+      : 'Si el folio sale de un mueble de línea, escribe su SKU: el folio tomará sus piezas de corte vigentes y solo subirás las que cambian.'),
+    h('div', { class: 'mt-4 space-y-4' },
+      h('div', null, h('label', { for: 'fo-numero', class: CLS.etiqueta }, 'Número de folio'),
+        h('input', { id: 'fo-numero', class: m.errores.folio ? CLS.inputError : CLS.input, maxlength: '40', value: m.folio, disabled: m.enviando, autocomplete: 'off',
+          'aria-invalid': m.errores.folio ? 'true' : null, 'aria-describedby': m.errores.folio ? 'fo-folio-error' : null, onInput: ev => { m.folio = ev.target.value; } }), errorDe('folio')),
+      h('div', null, h('label', { for: 'fo-sku', class: CLS.etiqueta }, 'SKU base'),
+        h('input', { id: 'fo-sku', class: m.errores.sku ? CLS.inputError : CLS.input, maxlength: '30', value: m.skuClave, disabled: m.enviando || m.sinBase, autocomplete: 'off', placeholder: 'Ej. 22501005',
+          'aria-invalid': m.errores.sku ? 'true' : null, 'aria-describedby': m.errores.sku ? 'fo-sku-error' : null, onInput: ev => { m.skuClave = ev.target.value; conRetraso('folio-sku', render, 300); } }),
+        sku ? h('p', { class: 'mt-1 text-sm text-[#1E7A46] dark:text-[#5BC489]' }, `✓ ${sku.clave} · ${sku.descripcion || ''}`) : null, errorDe('sku'),
+        h('label', { class: 'mt-2 flex items-center gap-2 text-sm' },
+          h('input', { type: 'checkbox', class: 'h-4 w-4 accent-[#1E4E79]', checked: m.sinBase, disabled: m.enviando, onChange: ev => { m.sinBase = ev.target.checked; m.errores.sku = null; render(); } }),
+          'Es un mueble nuevo, sin SKU base (se suben todas sus piezas)')),
+      h('div', null, h('label', { for: 'fo-desc', class: CLS.etiqueta }, 'Qué cambia (opcional)'),
+        h('textarea', { id: 'fo-desc', rows: '3', maxlength: '1000', class: CLS.input, value: m.descripcion, disabled: m.enviando, placeholder: 'Ej. Credenza con costados 10 cm más altos y sin cajón inferior.',
+          onInput: ev => { m.descripcion = ev.target.value; } }))),
+    ErrorModal(m.error),
+    PieModal(m.id ? 'Guardar' : 'Dar de alta y subir piezas', guardarFolioModal, { enviando: m.enviando }));
+}
+/* ---------- Subir piezas al folio (nuevas o reemplazos de piezas del SKU base) ---------- */
+function abrirModalPiezasFolio(fo, { documento = null } = {}) {
+  const det = estado.folios.detalle[fo.id] || {};
+  estado.modal = { tipo: 'folioPiezas', folio: fo, base: det.base || [], documentoFijo: documento, filas: [], fase: 'datos', hecho: 0, total: 0, errores: [], fallidas: [],
+    reutilizados: 0, error: null, enviando: false, arrastrando: false, descartados: 0 };
+  render();
+}
+function coincidenciaBase(m, tipo, datos) {
+  const n = limpiarNombrePieza(datos.nombre); if (!n || !tipo) return null;
+  return m.base.find(d => d.tipo_documento_id === tipo.id && segmentoNombre(d.pieza) === n) || null;
+}
+function agregarArchivosFolio(lista) {
+  const m = estado.modal; if (!m || m.tipo !== 'folioPiezas') return;
+  let descartados = 0; const clave = claveNombresFolio(m.folio);
+  for (const archivo of [...lista]) {
+    const tipos = tipoPorExtension(archivo.name).filter(t => t.categoria !== 'tecnica');
+    if (!tipos.length || archivo.size > LIMITE_DOCUMENTO_MB * 1024 * 1024) { descartados++; continue; }
+    const fijo = m.documentoFijo; m.documentoFijo = null;
+    const tipo = (fijo && tipos.find(t => t.id === fijo.tipo_documento_id)) || detectarTipo(archivo.name, tipos, m.filas.length ? m.filas[m.filas.length - 1].tipo_id : null).tipo;
+    let datos = datosDesdeArchivo(archivo.name, clave, tipo);
+    const doc = fijo && fijo.tipo_documento_id === tipo.id ? fijo : coincidenciaBase(m, tipo, datos);
+    if (doc && fijo) datos = datosDesdeArchivo(doc.pieza, clave, tipo); // reemplazo de una pieza elegida: conserva su nombre y datos (se pueden corregir)
+    m.filas.push({ archivo, tipo_id: String(tipo.id), documento_id: doc ? String(doc.id) : '', datos });
+  }
+  m.descartados = descartados; m.arrastrando = false; render();
+}
+async function guardarPiezasFolio() {
+  const m = estado.modal; if (!m || m.enviando) return;
+  if (!m.filas.length) { m.error = 'Agrega al menos un archivo de corte.'; render(); return; }
+  if (m.filas.some(f => Object.keys(erroresFilaProto(f)).length)) { m.error = 'Completa los datos marcados en rojo de cada pieza.'; render(); return; }
+  const docs = m.filas.map(f => f.documento_id).filter(Boolean);
+  if (new Set(docs).size !== docs.length) { m.error = 'Dos archivos reemplazan la misma pieza del SKU base. Deja solo uno.'; render(); return; }
+  const tipos = DataService.catalogosCorte().tipos, clave = claveNombresFolio(m.folio);
+  const nombres = m.filas.filter(f => !f.documento_id).map(f => `${f.tipo_id}:${nombreEstandar(clave, tipos.find(t => t.id === Number(f.tipo_id)), f.datos)}`);
+  if (new Set(nombres).size !== nombres.length) { m.error = 'Hay dos piezas nuevas con el mismo nombre. Cambia el nombre de una.'; render(); return; }
+  m.enviando = true; m.error = null; m.fase = 'subiendo'; m.hecho = 0; m.total = m.filas.length; m.errores = []; m.reutilizados = 0; render();
+  const fallidas = [];
+  await enParalelo(m.filas, SUBIDAS_A_LA_VEZ, async f => {
+    const tipo = tipos.find(t => t.id === Number(f.tipo_id));
+    try {
+      const r = await DataService.subirPiezaFolio(m.folio, { archivo: f.archivo, tipo, accion: f.documento_id ? 'reemplaza' : 'agrega', documento_id: f.documento_id ? Number(f.documento_id) : null,
+        pieza: nombreEstandar(clave, tipo, f.datos), cantidad: Number(f.datos.cantidad) });
+      if (r.reutilizado) m.reutilizados++;
+    } catch (e) { m.errores.push(`${f.archivo.name}: ${e.message}`); fallidas.push(f); }
+    m.hecho++; render();
+  });
+  m.fallidas = fallidas; m.fase = 'listo'; m.enviando = false;
+  registrarFallasSubida('folios', `Folio ${m.folio.folio}`, m.errores);
+  const ok = m.total - fallidas.length;
+  agregarAviso(m.errores.length ? 'error' : 'exito', m.errores.length ? `Se subieron ${ok} de ${m.total} piezas al folio ${m.folio.folio}. El motivo de cada falla está en la ventana.`
+    : `Se ${ok === 1 ? 'subió 1 pieza' : `subieron ${ok} piezas`} al folio ${m.folio.folio}.${m.reutilizados ? ` ${m.reutilizados === 1 ? 'Una ya estaba guardada' : `${m.reutilizados} ya estaban guardadas`} y no ocupó espacio de nuevo.` : ''}`, { registrar: false });
+  if (!m.errores.length) setTimeout(() => { if (estado.modal === m) { estado.modal = null; render(); } }, 1900);
+  cargarDetalleFolio(m.folio, { silencioso: true }); cargarFolios({ silencioso: true });
+  render();
+}
+function ModalPiezasFolio() {
+  const m = estado.modal, fo = m.folio, tipos = DataService.catalogosCorte().tipos.filter(t => t.activo && t.categoria !== 'tecnica'), clave = claveNombresFolio(fo);
+  if (m.fase === 'listo' && !m.errores.length) return h('div', null,
+    h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, `Folio ${fo.folio}`),
+    PalomitaExito(`¡Listo! Se ${m.total === 1 ? 'subió la pieza' : `subieron las ${m.total} piezas`}`, m.reutilizados ? `${m.reutilizados === 1 ? 'Una pieza ya estaba guardada' : `${m.reutilizados} piezas ya estaban guardadas`} en otro folio y no ocupó espacio de nuevo. Esta ventana se cierra sola.` : 'Esta ventana se cierra sola.'));
+  if (m.fase !== 'datos') return h('div', null,
+    h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, `Folio ${fo.folio}`),
+    h('p', { class: 'mt-2 text-sm', role: 'status' }, m.fase === 'listo' ? `Listo: se subieron ${m.total - m.errores.length} de ${m.total} archivos.` : `Subiendo ${m.hecho} de ${m.total} archivos…`),
+    h('div', { class: 'mt-3 h-2 overflow-hidden rounded-full bg-[#E3E7EC] dark:bg-[#26313D]' }, h('div', { class: 'h-full bg-[#1E4E79] dark:bg-[#7FB2E5]', style: `width:${Math.round(m.hecho / Math.max(m.total, 1) * 100)}%` })),
+    m.errores.length ? h('ul', { class: 'mt-3 max-h-40 overflow-y-auto rounded-md bg-[#FDF3F2] p-2 text-xs text-[#B42318] dark:bg-[#3A1D1B] dark:text-[#F28B82]' }, m.errores.map(e => h('li', null, e))) : null,
+    m.fase === 'listo' ? h('div', { class: 'mt-6 flex justify-end gap-2' },
+      h('button', { type: 'button', id: 'confirmar-cancelar', class: m.fallidas.length ? CLS.btnSecundario : CLS.btnPrimario, onClick: cerrarModal }, 'Cerrar'),
+      m.fallidas.length ? h('button', { type: 'button', class: CLS.btnPrimario, onClick: () => { m.filas = m.fallidas; m.fallidas = []; guardarPiezasFolio(); } },
+        icono('subir', 'w-4 h-4'), `Reintentar ${m.fallidas.length === 1 ? 'el que falló' : `los ${m.fallidas.length} que fallaron`}`) : null) : null);
+  const zona = h('div', { class: `flex flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed px-4 py-4 text-center ${m.arrastrando ? 'border-[#1E4E79] bg-[#EEF3F8] dark:border-[#7FB2E5] dark:bg-[#1C2A3A]' : 'border-[#C3CBD4] dark:border-[#3A4756]'}`,
+      ...manejadoresArrastre(m, ev => agregarArchivosFolio(ev.dataTransfer.files || [])) },
+    h('p', { class: 'text-sm font-medium' }, m.arrastrando ? 'Suelta los archivos aquí' : m.documentoFijo ? `Arrastra aquí el archivo que reemplaza a ${m.documentoFijo.pieza}` : 'Arrastra aquí los archivos de corte del folio (DXF o IGES)'),
+    h('input', { id: 'fp-archivos', type: 'file', multiple: !m.documentoFijo, accept: '.dxf,.igs,.iges', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true', onChange: ev => { agregarArchivosFolio(ev.target.files); ev.target.value = ''; } }),
+    h('button', { type: 'button', class: CLS.btnSecundario, onClick: () => document.getElementById('fp-archivos').click() }, m.documentoFijo ? 'Elegir archivo' : 'Elegir archivos'),
+    m.descartados ? h('p', { class: 'text-xs text-[#B26A00] dark:text-[#E0A650]' }, `Se descartaron ${m.descartados} archivos por formato o tamaño.`) : null);
+  return h('form', { novalidate: true, onSubmit: ev => { ev.preventDefault(); guardarPiezasFolio(); } },
+    h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, `Piezas del folio ${fo.folio}`),
+    h('p', { class: 'mt-1 text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, fo.sku_base_id
+      ? `Sube solo lo que cambia respecto al SKU ${fo.sku_clave}. En "Reemplaza a" elige la pieza del SKU que sustituye; si no sustituye a ninguna, queda como pieza nueva del folio. Las demás piezas se toman del SKU.`
+      : 'Es un mueble nuevo: sube todas sus piezas de corte.'),
+    h('div', { class: 'mt-4' }, zona),
+    m.filas.length ? h('div', { 'data-scroll-id': 'folio-filas', class: 'mt-3 max-h-96 space-y-2 overflow-y-auto rounded-md border border-[#D5DBE2] p-2 dark:border-[#2E3A48]' }, m.filas.map((f, i) => {
+      const opciones = tipos.filter(t => String(t.extensiones || '').split(/[,\s]+/).includes(extensionDe(f.archivo.name)));
+      const tipo = tipos.find(t => t.id === Number(f.tipo_id)), { atributo, codigo } = nomenDeTipo(tipo), e = erroresFilaProto(f);
+      const nombre = Object.keys(e).length ? '' : nombreEstandar(clave, tipo, f.datos);
+      const deBase = m.base.filter(d => tipo && d.tipo_documento_id === tipo.id);
+      const et = (id, t) => h('label', { for: id, class: 'block text-[11px] font-medium text-[#5B6675] dark:text-[#9AA7B6]' }, t);
+      const texto = (k, t, ancho, extra) => h('div', { class: ancho }, et(`fp-${k}-${i}`, t),
+        h('input', { id: `fp-${k}-${i}`, class: `${e[k] ? CLS.inputError : CLS.input} py-1 text-sm`, value: (f.datos || {})[k] || '', title: e[k] || '', ...extra,
+          onInput: ev => { m.filas[i].datos = { ...m.filas[i].datos, [k]: ev.target.value }; conRetraso('folio-fila', render, 250); } }));
+      const menu = (k, t) => h('div', { class: k === 'medida' ? 'w-44' : 'w-32' }, et(`fp-${k}-${i}`, t),
+        SelectorMedida({ id: `fp-${k}-${i}`, k, atributo, valor: (f.datos || {})[k], clase: `${e[k] ? CLS.inputError : CLS.input} py-1 text-sm`,
+          onElegir: v => { m.filas[i].datos = { ...m.filas[i].datos, [k]: v }; render(); },
+          alAgregar: () => { const volver = estado.modal; abrirModalMedidas({ lista: listaDeCampo(k, atributo), volver, alVolver: v => { volver.filas[i].datos = { ...volver.filas[i].datos, [k]: v }; } }); } }),
+        e[k] ? h('p', { class: 'mt-0.5 max-w-[12rem] text-[11px] text-[#B42318] dark:text-[#F28B82]' }, e[k]) : null);
+      return h('div', { class: `rounded-md border p-2 ${f.documento_id ? 'border-[#E9D29B] bg-[#FFFBF0] dark:border-[#5C4A1F] dark:bg-[#2A2414]' : 'border-[#E3E7EC] dark:border-[#26313D]'}` },
+        h('div', { class: 'flex items-center justify-between gap-2' },
+          h('p', { class: 'text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, `Archivo: ${f.archivo.name}`),
+          h('button', { type: 'button', class: CLS.btnChico, 'aria-label': `Quitar ${f.archivo.name}`, onClick: () => { m.filas.splice(i, 1); render(); } }, icono('x', 'w-3.5 h-3.5'))),
+        fo.sku_base_id ? h('div', { class: 'mt-1' }, et(`fp-reemplaza-${i}`, 'Reemplaza a'),
+          h('select', { id: `fp-reemplaza-${i}`, class: `${CLS.input} py-1 text-sm`, value: f.documento_id,
+            onChange: ev => { const id = ev.target.value; m.filas[i].documento_id = id; const d = m.base.find(x => String(x.id) === id);
+              if (d && !limpiarNombrePieza(f.datos.nombre)) m.filas[i].datos = { ...datosDesdeArchivo(d.pieza, clave, tipo), cantidad: f.datos.cantidad || '1' }; render(); } },
+            h('option', { value: '' }, 'Ninguna: es una pieza nueva del folio'),
+            deBase.map(d => h('option', { value: String(d.id) }, d.pieza)))) : null,
+        h('div', { class: 'mt-1 flex flex-wrap items-end gap-2' },
+          h('div', { class: 'w-44' }, et(`fp-tipo-${i}`, 'Material'),
+            h('select', { id: `fp-tipo-${i}`, class: `${CLS.input} py-1 text-sm`, value: f.tipo_id,
+              onChange: ev => { const nt = tipos.find(t => t.id === Number(ev.target.value)); const prop = datosDesdeArchivo(f.archivo.name, clave, nt);
+                m.filas[i].tipo_id = ev.target.value; m.filas[i].documento_id = ''; m.filas[i].datos = { ...prop, cantidad: f.datos.cantidad || prop.cantidad, nombre: f.datos.nombre || prop.nombre }; render(); } },
+              opciones.map(t => h('option', { value: t.id }, t.nombre)))),
+          texto('cantidad', 'Piezas', 'w-16', { type: 'number', min: '1', max: '999', inputmode: 'numeric' }),
+          h('div', { class: 'pb-1.5 text-sm font-semibold text-[#5B6675] dark:text-[#9AA7B6]' }, codigo),
+          atributo === 'espesor' ? menu('espesor', 'Espesor') : null,
+          atributo === 'tubular' ? menu('medida', 'Tubular') : null,
+          atributo === 'calibre' || atributo === 'tubular' ? menu('calibre', atributo === 'calibre' ? 'Calibre o placa' : 'Calibre') : null,
+          atributo === 'espuma' ? menu('grosor', 'Espesor') : null,
+          texto('nombre', 'Nombre de la pieza', 'min-w-[10rem] flex-1', { maxlength: '80', placeholder: 'COSTADO' })),
+        h('div', { class: 'mt-1.5 flex flex-wrap items-center justify-between gap-2' },
+          h('code', { class: 'break-all text-xs font-semibold' }, nombre || '—'),
+          Object.keys(e).length ? h('span', { class: 'text-xs font-medium text-[#B42318] dark:text-[#F28B82]' }, 'Completa los datos marcados.') : null));
+    })) : null,
+    ErrorModal(m.error),
+    PieModal(m.filas.length ? `Subir ${m.filas.length === 1 ? '1 pieza' : `${m.filas.length} piezas`}` : 'Subir piezas', guardarPiezasFolio, { enviando: m.enviando }));
+}
 function VistaPrototipos() {
   const o = estado.proto, todos = o.lista || [], yo = estado.sesion.user_id;
   const deQuien = todos.filter(p => o.filtro === 'todos' || p.created_by === yo);
@@ -2476,7 +2939,7 @@ function VistaPrototipos() {
     h('span', { class: 'text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, 'Si el operador no avisó, márcalos tú cuando ya estén cortados.')) : null;
   return h('section', { class: 'space-y-5' },
     EncabezadoVista('Prototipos', 'Manda a cortar las piezas de un prototipo, de cualquier material. Los operadores de cada área reciben el aviso y te avisan cuando las cortan.',
-      o.lista ? h('button', { type: 'button', class: CLS.btnPrimario, onClick: abrirModalPrototipo }, icono('mas'), 'Mandar a cortar un prototipo') : null),
+      o.lista ? h('button', { type: 'button', class: CLS.btnPrimario, onClick: () => abrirModalPrototipo() }, icono('mas'), 'Mandar a cortar un prototipo') : null),
     o.lista === null ? (estado.proto.datos === null && !o.conocidos ? EstadoCargando('Cargando prototipos…', 3) : null) : null,
     o.lista ? h('div', { class: 'flex flex-wrap items-center gap-2' }, pestaña('mios', 'Mis prototipos'), pestaña('todos', 'De todos los ingenieros'),
       h('span', { class: 'mx-1 h-6 w-px bg-[#D5DBE2] dark:bg-[#2E3A48]', 'aria-hidden': 'true' }),
@@ -2492,6 +2955,7 @@ function VistaPrototipos() {
           h('p', { class: 'flex flex-wrap items-center gap-2 text-base font-semibold' }, EtiquetaProto(p.estado), p.nombre),
           p.descripcion ? h('p', { class: 'mt-0.5 text-sm' }, p.descripcion) : null,
           h('p', { class: 'mt-0.5 text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, `${p.ingeniero_nombre || '—'} · ${formatearFechaHora(p.created_at)}${p.fecha_requerida ? ` · Se necesita para el ${p.fecha_requerida.split('-').reverse().join('/')}` : ''}`)),
+        p.estado === 'pendiente' && p.created_by === yo ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => abrirModalPrototipo(p) }, icono('subir', 'w-3.5 h-3.5'), 'Agregar piezas') : null,
         p.estado === 'pendiente' && p.created_by === yo ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => abrirModalCortadoIng([p]) }, icono('check', 'w-3.5 h-3.5'), 'Marcar como cortado') : null,
         p.estado === 'pendiente' && p.created_by === yo ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => pedirCancelarPrototipo(p) }, 'Cancelar') : null,
         h('button', { type: 'button', class: CLS.btnChico, disabled: o.descargando === p.id, onClick: () => descargarTodoProto(p, p.archivos) }, icono('descarga', 'w-3.5 h-3.5'), 'Descargar todo')),
@@ -2545,7 +3009,7 @@ function ModalPrototipo() {
   const m = estado.modal, tipos = DataService.catalogosCorte().tipos.filter(t => t.activo);
   if (m.fase === 'listo' && !m.errores.length) return h('div', null,
     h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, `Prototipo ${m.nombre}`),
-    PalomitaExito(`¡Listo! Se mandaron a cortar ${m.total === 1 ? 'la pieza' : `las ${m.total} piezas`}`, 'Los operadores de cada área recibirán el aviso. Esta ventana se cierra sola.'));
+    PalomitaExito(m.agregar ? `¡Listo! Se ${m.total === 1 ? 'agregó la pieza' : `agregaron las ${m.total} piezas`}` : `¡Listo! Se mandaron a cortar ${m.total === 1 ? 'la pieza' : `las ${m.total} piezas`}`, 'Los operadores de cada área recibirán el aviso. Esta ventana se cierra sola.'));
   if (m.fase !== 'datos') return h('div', null,
     h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, `Prototipo ${m.nombre}`),
     h('p', { class: 'mt-2 text-sm', role: 'status' }, m.fase === 'listo' ? `Listo: se subieron ${m.total - m.errores.length} de ${m.total} archivos.` : `Subiendo ${m.hecho} de ${m.total} archivos…`),
@@ -2563,9 +3027,10 @@ function ModalPrototipo() {
     m.descartados ? h('p', { class: 'text-xs text-[#B26A00] dark:text-[#E0A650]' }, `Se descartaron ${m.descartados} archivos por formato o tamaño.`) : null);
   const setF = (i, k, v) => { estado.modal.filas[i][k] = v; };
   return h('form', { novalidate: true, onSubmit: ev => { ev.preventDefault(); guardarPrototipo(); } },
-    h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, 'Mandar a cortar un prototipo'),
-    h('p', { class: 'mt-1 text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, 'Cada archivo llega a las máquinas del área de su material. Te avisaremos cuando cada área lo corte. Los archivos se eliminan solos 30 días después de subirlos, para no llenar el almacenamiento; el registro del prototipo se conserva.'),
-    h('div', { class: 'mt-4 grid gap-4 sm:grid-cols-3' },
+    h('h2', { id: 'titulo-modal', class: 'text-lg font-semibold' }, m.agregar ? `Agregar piezas a ${m.nombre}` : 'Mandar a cortar un prototipo'),
+    m.agregar ? h('p', { class: 'mt-1 text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, 'Las piezas se suman a las que ya tiene el prototipo. Si un área ya había marcado sus piezas como cortadas y le agregas una nueva, vuelve a quedar por cortar.') : null,
+    m.agregar ? null : h('p', { class: 'mt-1 text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, 'Cada archivo llega a las máquinas del área de su material. Te avisaremos cuando cada área lo corte. Los archivos se eliminan solos 30 días después de subirlos, para no llenar el almacenamiento; el registro del prototipo se conserva.'),
+    m.agregar ? null : h('div', { class: 'mt-4 grid gap-4 sm:grid-cols-3' },
       h('div', { class: 'sm:col-span-2' }, h('label', { for: 'pr-nombre', class: CLS.etiqueta }, 'Nombre del prototipo'),
         h('input', { id: 'pr-nombre', class: CLS.input, maxlength: '120', placeholder: 'Ej. Escritorio elevable v1', value: m.nombre, onInput: ev => { estado.modal.nombre = ev.target.value; } })),
       h('div', null, h('label', { for: 'pr-fecha', class: CLS.etiqueta }, 'Se necesita para (opcional)'),
@@ -2573,7 +3038,7 @@ function ModalPrototipo() {
       h('div', { class: 'sm:col-span-3' }, h('label', { for: 'pr-desc', class: CLS.etiqueta }, 'Indicaciones para el operador (opcional)'),
         h('textarea', { id: 'pr-desc', rows: '2', maxlength: '1000', class: CLS.input, placeholder: 'Ej. Cortar con prioridad; es para la revisión del viernes.', value: m.descripcion, onInput: ev => { estado.modal.descripcion = ev.target.value; } }))),
     h('div', { class: 'mt-4' }, zona),
-    tipoEspecificacion() ? h('div', { class: 'mt-3 flex flex-wrap items-center gap-2 rounded-md border border-[#D5DBE2] px-3 py-2 text-sm dark:border-[#2E3A48]' },
+    tipoEspecificacion() && !m.agregar ? h('div', { class: 'mt-3 flex flex-wrap items-center gap-2 rounded-md border border-[#D5DBE2] px-3 py-2 text-sm dark:border-[#2E3A48]' },
       icono('reporte', 'w-4 h-4 text-[#1E4E79] dark:text-[#7FB2E5]'),
       h('div', { class: 'min-w-0 flex-1' },
         h('p', { class: 'font-medium' }, 'Especificación (PDF, opcional)'),
@@ -2617,7 +3082,8 @@ function ModalPrototipo() {
           Object.keys(e).length ? h('span', { class: 'text-xs font-medium text-[#B42318] dark:text-[#F28B82]' }, 'Completa los datos marcados.') : null));
     })) : null,
     ErrorModal(m.error),
-    PieModal(m.filas.length ? `Mandar a cortar (${m.filas.length} ${m.filas.length === 1 ? 'archivo' : 'archivos'})` : 'Mandar a cortar', guardarPrototipo, { enviando: m.enviando }));
+    PieModal(m.agregar ? (m.filas.length ? `Agregar ${m.filas.length === 1 ? '1 pieza' : `${m.filas.length} piezas`}` : 'Agregar piezas')
+      : m.filas.length ? `Mandar a cortar (${m.filas.length} ${m.filas.length === 1 ? 'archivo' : 'archivos'})` : 'Mandar a cortar', guardarPrototipo, { enviando: m.enviando }));
 }
 function ModalProtoCortado() {
   const m = estado.modal, p = m.proto, mios = p.archivos.filter(a => a.area_id === miAreaId());
@@ -3179,6 +3645,7 @@ async function guardarDocumento() {
     m.hecho++; render();
   }, () => m.cancelar);
   m.fase = 'terminado'; m.enviando = false; render();
+  registrarFallasSubida('archivos de corte', `Piezas de ${m.sku.clave}`, m.errores);
   cargarDocumentosDetalle(m.sku.id); programarRecarga(0);
   if (!m.errores.length) setTimeout(() => { if (estado.modal === m) { estado.modal = null; render(); } }, 1900); // se cierra sola tras la palomita
 }
@@ -4103,13 +4570,14 @@ const NOMBRE_CORTO_SECCION = { skus: 'Avance', corte: 'Corte', documentacion: 'D
 function BarraSuperior() {
   const s = estado.sesion;
   const esOperador = s.rol_id === ROLES.OPERADOR, esMateria = s.rol_id === ROLES.MATERIA, esPlanta = s.rol_id === ROLES.PLANTA || esMateria;
-  const secciones = esOperador ? [{ vista: 'corte', texto: 'Archivos de corte' }] : esMateria ? [{ vista: 'materia', texto: 'Materia prima' }] : esPlanta ? [{ vista: 'documentacion', texto: 'Documentación técnica' }] : [
+  const secciones = esOperador ? [{ vista: 'corte', texto: 'Archivos de corte' }, { vista: 'folios', texto: 'Folios' }] : esMateria ? [{ vista: 'materia', texto: 'Materia prima' }] : esPlanta ? [{ vista: 'documentacion', texto: 'Documentación técnica' }] : [
     { vista: 'skus', texto: 'Avance por SKU' }, ...(s.rol_id === ROLES.CONSULTA ? [] : [{ vista: 'tablero', texto: 'Tablero' }]), { vista: 'historial', texto: 'Historial' }
   ];
   if (!esOperador && puede(s.rol_id, 'documentos') && estado.obs.lista) { const n = estado.obs.lista.filter(o => o.estado === 'abierta').length; secciones.push({ vista: 'observaciones', texto: n ? `Observaciones (${n})` : 'Observaciones' }); }
   if (!esOperador && puede(s.rol_id, 'documentos') && DataService.catalogosCorte().tipos.length) { const n = puede(s.rol_id, 'subir_documentos') ? solicitudesPendientes().length : 0; secciones.push({ vista: 'corte', texto: n ? `Archivos de corte (${n})` : 'Archivos de corte' }); }
   if (!esOperador && !esPlanta && puede(s.rol_id, 'doctec_ver') && tiposTecnicos().length) secciones.push({ vista: 'documentacion', texto: 'Documentación técnica' });
   if (!esPlanta && !esOperador && puede(s.rol_id, 'mp_ver') && estado.mp.instalado) secciones.push({ vista: 'materia', texto: 'Materia prima' });
+  if (!esOperador && !esPlanta && puede(s.rol_id, 'documentos') && DataService.catalogosCorte().tipos.length) secciones.push({ vista: 'folios', texto: 'Folios' });
   if (puede(s.rol_id, 'prototipos') && DataService.catalogosCorte().tipos.length) secciones.push({ vista: 'prototipos', texto: 'Prototipos' });
   if (puede(s.rol_id, 'administrar')) secciones.push({ vista: 'admin', texto: estado.pendientes ? `Administración (${estado.pendientes})` : 'Administración' });
   return h('header', { class: 'border-b border-[#D5DBE2] dark:border-[#2E3A48] bg-white dark:bg-[#18202A]' },
@@ -4647,10 +5115,10 @@ function AdminEntregables() {
 function Modal() {
   const m = estado.modal;
   if (!m) return null;
-  const contenido = { desmarcar: ModalDesmarcar, sku: ModalSku, importarSkus: ModalImportarSkus, catalogo: ModalCatalogo, aprobar: ModalAprobar, reporte: ModalReporte, importarImagenes: ModalImportarImagenes, documento: ModalDocumento, retirarDocumento: ModalRetirarDocumento, versionesDocumento: ModalVersionesDocumento, corteCatalogo: ModalCorteCatalogo, noAplica: ModalNoAplica, solicitud: ModalSolicitud, problema: ModalProblema, cargaMasiva: ModalCargaMasiva, prototipo: ModalPrototipo, protoCortado: ModalProtoCortado, protoCortadoIng: ModalCortadoIng, atenderSolicitud: ModalAtenderSolicitud, renombrarPieza: ModalRenombrarPieza, compartir: ModalCompartirPieza, copiarConfig: ModalCopiarConfig, tecnico: ModalTecnico, componente: ModalComponente, especComponente: ModalEspecComponente, versionesComponente: ModalVersionesComponente, medidas: ModalMedidas, observacion: ModalObservacion, atenderObs: ModalAtenderObs, confirmar: ModalConfirmacion }[m.tipo]();
+  const contenido = { desmarcar: ModalDesmarcar, sku: ModalSku, importarSkus: ModalImportarSkus, catalogo: ModalCatalogo, aprobar: ModalAprobar, reporte: ModalReporte, importarImagenes: ModalImportarImagenes, documento: ModalDocumento, retirarDocumento: ModalRetirarDocumento, versionesDocumento: ModalVersionesDocumento, corteCatalogo: ModalCorteCatalogo, noAplica: ModalNoAplica, solicitud: ModalSolicitud, problema: ModalProblema, cargaMasiva: ModalCargaMasiva, prototipo: ModalPrototipo, folio: ModalFolio, folioPiezas: ModalPiezasFolio, protoCortado: ModalProtoCortado, protoCortadoIng: ModalCortadoIng, atenderSolicitud: ModalAtenderSolicitud, renombrarPieza: ModalRenombrarPieza, compartir: ModalCompartirPieza, copiarConfig: ModalCopiarConfig, tecnico: ModalTecnico, componente: ModalComponente, especComponente: ModalEspecComponente, versionesComponente: ModalVersionesComponente, medidas: ModalMedidas, observacion: ModalObservacion, atenderObs: ModalAtenderObs, confirmar: ModalConfirmacion }[m.tipo]();
   return h('div', { class: 'fixed inset-0 z-50 flex items-center justify-center p-4' },
     h('button', { type: 'button', class: 'absolute inset-0 h-full w-full cursor-default bg-[#1B2430]/40 dark:bg-[#000000]/40', 'aria-label': 'Cerrar diálogo', tabindex: '-1', onClick: cerrarModal }),
-    h('div', { 'data-scroll-id': `modal-${m.tipo}`, class: `relative max-h-[90vh] w-full ${m.tipo === 'documento' || m.tipo === 'prototipo' || m.tipo === 'cargaMasiva' || m.tipo === 'importarSkus' ? 'max-w-3xl' : m.tipo === 'renombrarPieza' ? 'max-w-xl' : 'max-w-md'} overflow-y-auto rounded-lg bg-white dark:bg-[#18202A] p-6 shadow-xl`, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'titulo-modal' }, contenido));
+    h('div', { 'data-scroll-id': `modal-${m.tipo}`, class: `relative max-h-[90vh] w-full ${m.tipo === 'documento' || m.tipo === 'prototipo' || m.tipo === 'folioPiezas' || m.tipo === 'cargaMasiva' || m.tipo === 'importarSkus' ? 'max-w-3xl' : m.tipo === 'renombrarPieza' ? 'max-w-xl' : 'max-w-md'} overflow-y-auto rounded-lg bg-white dark:bg-[#18202A] p-6 shadow-xl`, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'titulo-modal' }, contenido));
 }
 function PieModal(textoBoton, onConfirmar, { peligro = false, enviando = false, textoEnviando = 'Guardando…', textoCerrar = 'Cancelar' } = {}) {
   return h('div', { class: 'mt-6 flex flex-wrap justify-end gap-2' },
@@ -6034,6 +6502,7 @@ async function subirMasivo() {
     m.hecho++; render();
   }, () => m.cancelar);
   m.fase = 'terminado'; m.enviando = false; render();
+  registrarFallasSubida('carga masiva', 'Carga masiva de piezas', m.errores);
   programarRecarga(0); if (estado.vista === 'corte') cargarCorte({ silencioso: true });
   if (!m.errores.length && !m.cancelar) setTimeout(() => { if (estado.modal === m) { estado.modal = null; render(); } }, 1900);
 }
@@ -6217,7 +6686,9 @@ function EspacioDrive() {
       `${pct}% de los 15 GB gratuitos de la cuenta de Google Drive.` + (nivel === 'normal' ? ' Hay espacio de sobra.' : ' Conviene ampliar el espacio de esa cuenta con Google One.')),
     h('p', { class: 'mt-1 text-xs text-[#5B6675] dark:text-[#9AA7B6]' },
       `Los archivos se comprimen al subirlos: ocupan ${formatoTamano(guardado || 1)} en lugar de ${formatoTamano(original || 1)}, un ${ahorro}% menos. ` +
-      `${e.versiones_solo_registro || 0} versiones antiguas conservan solo su registro, sin archivo, y la verificación las sigue reconociendo.`));
+      `${e.versiones_solo_registro || 0} versiones antiguas conservan solo su registro, sin archivo, y la verificación las sigue reconociendo.`),
+    e.folios != null ? h('p', { class: 'mt-1 text-xs text-[#5B6675] dark:text-[#9AA7B6]' },
+      `Folios: ${Number(e.folios)} folios con ${Number(e.archivos_folios || 0)} archivos propios, que ocupan ${formatoTamano(Number(e.bytes_folios || 0) || 1)} (ya incluidos en el total).`) : null);
 }
 /* FIN COMPONENTE: EspacioDrive */
 
@@ -6838,7 +7309,7 @@ function AvisoVersionNueva() {
 function App() {
   if (estado.fase === 'auth') return h('div', null, FormularioAuth(), Avisos());
   if (estado.fase !== 'app' || !estado.sesion) return h('div', null, PantallaInicio(), Avisos());
-  const vistas = { prototipos: VistaPrototipos, observaciones: VistaObservaciones, skus: VistaSkus, tablero: VistaTablero, historial: VistaHistorial, admin: VistaAdministracion, corte: estado.sesion.rol_id === ROLES.OPERADOR ? VistaCorteOperador : VistaCorte, documentacion: VistaDocumentacion, materia: VistaMateria };
+  const vistas = { folios: VistaFolios, prototipos: VistaPrototipos, observaciones: VistaObservaciones, skus: VistaSkus, tablero: VistaTablero, historial: VistaHistorial, admin: VistaAdministracion, corte: estado.sesion.rol_id === ROLES.OPERADOR ? VistaCorteOperador : VistaCorte, documentacion: VistaDocumentacion, materia: VistaMateria };
   const reporte = estado.reporte.abierto && estado.reporte.datos;
   return h('div', null,
     h('div', { class: `flex min-h-screen flex-col ${reporte ? 'print:hidden' : ''}` },
