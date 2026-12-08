@@ -13,6 +13,7 @@
 # y pon su dirección en el config.js del repositorio; después corre esta tarea.
 #
 # Versión 3 (15/10/2026): piezas compartidas entre SKUs y respaldo con los archivos originales.
+# Versión 4 (08/12/2026): también restaura los archivos de los folios.
 
 name: Restaurar archivos de corte
 
@@ -131,7 +132,7 @@ jobs:
               const enviar = async () => {
                 const r = await llamar({ accion: 'restaurar', clave: CLAVE, archivos: lote.map((x, k) => ({ clave: k, carpetas: x.carpetas, nombre: x.nombre, contenido: comoEnDrive(x).toString('base64') })) });
                 // Se actualizan todas las piezas que usaban ese archivo (una pieza compartida está en varios SKUs)
-                for (const a of r.archivos || []) if (a.drive_id) { const x = lote[a.clave]; cambios.push(`update public.ing_versiones_documento set drive_id = ${sql(a.drive_id)} where drive_id = ${sql(x.drive_id)}; update public.ing_prototipo_archivos set drive_id = ${sql(a.drive_id)} where drive_id = ${sql(x.drive_id)};`); }
+                for (const a of r.archivos || []) if (a.drive_id) { const x = lote[a.clave]; cambios.push(`update public.ing_versiones_documento set drive_id = ${sql(a.drive_id)} where drive_id = ${sql(x.drive_id)}; update public.ing_prototipo_archivos set drive_id = ${sql(a.drive_id)} where drive_id = ${sql(x.drive_id)}; update public.ing_folio_archivos set drive_id = ${sql(a.drive_id)} where drive_id = ${sql(x.drive_id)};`); }
                 console.log(`Restaurados ${cambios.length} de ${porRestaurar.length}`); lote = []; peso = 0;
               };
               for (const x of porRestaurar) {
