@@ -99,7 +99,7 @@ const CONFIG = Object.assign({
   DRIVE_URL: 'PEGA-AQUI-LA-DIRECCION-DEL-INTERMEDIARIO'
 }, (typeof window !== 'undefined' && window.CONFIG_APLICATIVO) || {});
 /* C2. Versión del aplicativo: cambia con cada actualización */
-const VERSION_APP = '2026.12.09';
+const VERSION_APP = '2026.12.09.2';
 const BUCKET_IMAGENES = 'ing-imagenes';
 const driveListo = () => /^https:\/\/script\.google\.com\//.test(CONFIG.DRIVE_URL);
 const LOGO_LINEA_ITALIA = 'data:image/png;base64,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'; // logo completo en negro; en modo oscuro se invierte a blanco
@@ -447,6 +447,7 @@ const DataService = {
     await ejecutar(SB.rpc('ing_agregar_archivo_prototipo', { p_prototipo: proto.id, p_tipo: tipo.id, p_pieza: pieza, p_cantidad: Number(cantidad) || 1,
       p_drive_id: subida.drive_id, p_nombre_original: archivo.name, p_tamano: archivo.size, p_tamano_guardado: subida.tamano_guardado || comprimido.length, p_sha256: sha }))
       .catch(async e => { llamarDrive('borrar', { drive_ids: [subida.drive_id] }).catch(() => {}); throw e; });
+    if (tipo.categoria !== 'tecnica') programarAvisoOperadores();
   },
   async limpiarPrototiposVencidos() { // borra de Drive los archivos de prototipo con más de 30 días
     try {
@@ -532,6 +533,36 @@ const DataService = {
     exigirPermiso('administrar');
     const { data } = await ejecutar(SB.rpc('ing_eliminar_folio', { p_id: id }));
     if (data && data.length) llamarDrive('borrar', { drive_ids: data }).catch(() => {});
+  },
+  /* ---------- Avisos a operadores (función de Supabase "avisos-push") ---------- */
+  async llamarFuncionAvisos(cuerpo) {
+    const { data, error } = await SB.functions.invoke('avisos-push', { body: cuerpo });
+    if (error) {
+      let msg = '';
+      try { if (error.context && typeof error.context.json === 'function') msg = (await error.context.json()).error || ''; } catch (e) { /* sin detalle */ }
+      if (!msg && /Failed to send|fetch|not found|404/i.test(String(error.message || ''))) msg = 'No se encontró la función avisos-push en Supabase. Revisa el paso 2 de la guía de avisos a operadores.';
+      throw new ErrorApi(msg || error.message || 'No se pudo usar la función de avisos.', { tipo: 'red' });
+    }
+    return data;
+  },
+  async clavePush() { return (await this.llamarFuncionAvisos({ accion: 'clave' })).publica; },
+  async avisarOperadores() { return this.llamarFuncionAvisos({ accion: 'avisar' }); },
+  async guardarSuscripcionPush(j) {
+    await ejecutar(SB.rpc('ing_guardar_suscripcion_push', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_agente: agenteNavegador() }));
+  },
+  async misAvisosActivos() { const { data } = await ejecutar(SB.rpc('ing_mis_avisos_activos')); return Number(data || 0); },
+  async avisosEnviados() {
+    const { data: avisos } = await ejecutar(SB.from('ing_v_avisos').select('*').order('created_at', { ascending: false }).limit(50));
+    const ids = (avisos || []).map(a => a.id);
+    const { data: destinos } = ids.length ? await ejecutar(SB.from('ing_v_avisos_destinos').select('*').in('aviso_id', ids).order('id')) : { data: [] };
+    const { data: operadores } = await ejecutar(SB.rpc('ing_operadores_avisos'));
+    const { data: areas } = await ejecutar(SB.rpc('ing_areas_avisos'));
+    return { avisos: avisos || [], destinos: destinos || [], operadores: operadores || [], areas: areas || [] };
+  },
+  async guardarCorreosArea(areaId, correos) {
+    exigirPermiso('administrar');
+    const { data } = await ejecutar(SB.rpc('ing_guardar_correos_area', { p_area: areaId, p_correos: correos }));
+    return data;
   },
   async bytesFolio(p) { const res = await llamarDrive('descargar', { drive_id: p.drive_id }); return pako.ungzip(deBase64(res.contenido)); },
   async bytesPrototipo(a) { const res = await llamarDrive('descargar', { drive_id: a.drive_id }); return pako.ungzip(deBase64(res.contenido)); },
@@ -741,6 +772,7 @@ const DataService = {
     if (libres.length) llamarDrive('borrar', { drive_ids: libres }).catch(() => {});
     // Ya con el número de versión, el archivo toma su nombre definitivo en Drive
     if (fila.version) llamarDrive('renombrar', { drive_id: subida.drive_id, nombre: nombreDrive(pieza, fila.version, archivo.name) }).catch(() => {});
+    if (tipo.categoria !== 'tecnica') programarAvisoOperadores();
     return fila.version;
   },
   async retirarDocumento(documentoId, motivo) {
@@ -1224,7 +1256,7 @@ const estado = {
   obs: { lista: null, filtro: 'abiertas', vistas: null, busqueda: '' },
   solicitudes: { lista: null, conocidas: null },
   proto: { datos: null, conocidos: null, filtro: 'mios', filtroEstado: 'pendiente', seleccion: new Set() },
-  folios: { lista: null, error: null, cargando: false, instalado: true, busqueda: '', abiertos: new Set(), detalle: {}, pedido: 0, lote: null, descargando: null },
+  folios: { lista: null, error: null, cargando: false, instalado: true, busqueda: '', abiertos: new Set(), detalle: {}, pedido: 0, lote: null, descargando: null }, push: { activo: false, error: null, escuchando: false },
   corte: { cargando: false, error: null, datos: null, filtros: { busqueda: '', tipo_id: '' }, descargas: null, verificacion: null, descargando: null, lote: null, espacio: null },
   doctec: { cargando: false, error: null, datos: null, porSku: new Map(), na: new Set(), filtros: { busqueda: '', tipo_id: '', estado: 'todos', descontinuados: false } },
   mp: { cargando: false, error: null, datos: null, instalado: true, filtros: { busqueda: '', categoria: '', estado: 'todos', obsoletos: false } },
@@ -1318,6 +1350,7 @@ async function entrarConSesion(usuario) {
       if (estado.vista === 'tablero' && estado.sesion.rol_id === ROLES.CONSULTA) estado.vista = 'skus';
     }
     estado.fase = 'app';
+    iniciarPush();
     if (estado.confirmacion === 'confirmada') { estado.confirmacion = null; agregarAviso('exito', `¡Tu correo quedó confirmado! Bienvenido, ${estado.sesion.nombre}.`); }
     suscribirCambios();
     cargarVista();
@@ -1337,7 +1370,7 @@ async function cerrarSesion() {
     obs: { lista: null, filtro: 'abiertas', vistas: null },
     solicitudes: { lista: null, conocidas: null },
     proto: { datos: null, conocidos: null, filtro: 'mios', filtroEstado: 'pendiente', seleccion: new Set() },
-    folios: { lista: null, error: null, cargando: false, instalado: true, busqueda: '', abiertos: new Set(), detalle: {}, pedido: 0, lote: null, descargando: null },
+    folios: { lista: null, error: null, cargando: false, instalado: true, busqueda: '', abiertos: new Set(), detalle: {}, pedido: 0, lote: null, descargando: null }, push: { activo: false, error: null, escuchando: false },
     skus: { cargando: false, error: null, datos: null, entregables: [], filtros: { ...FILTROS_SKUS_INICIALES }, celdaGuardando: null },
     tablero: { cargando: false, error: null, datos: null },
     historial: { cargando: false, error: null, datos: null, total: 0, usuarios: [], filtros: { ...FILTROS_HISTORIAL_INICIALES }, limite: 50, exportando: false },
@@ -1908,6 +1941,10 @@ async function recargarAdmin() {
     for (const x of docs) conteos[x.tipo_documento_id] = (conteos[x.tipo_documento_id] || 0) + 1;
     estado.admin.doctec = { conteos, seleccion: (estado.admin.doctec || {}).seleccion || {} };
   }
+  if (p === 'avisos') {
+    try { estado.admin.avisos = await DataService.avisosEnviados(); }
+    catch (e) { if (/ing_v_avisos|ing_operadores_avisos|does not exist|schema cache/i.test(e.message || '')) estado.admin.avisos = { falta: true }; else throw e; }
+  }
   if (p === 'estado') { revisarVersionNueva(); estado.admin.estado = await DataService.estadoSistema(); actualizarEspacioEstado(); }
 }
 async function recargarAdminSilencioso() { try { await recargarAdmin(); } catch (e) { agregarAviso('error', e.message); } render(); }
@@ -2190,17 +2227,109 @@ async function cambiarActivoLinea(l, activa) {
   catch (e) { agregarAviso('error', e.message); }
 }
 
+/* ---------- Avisos aunque el aplicativo esté cerrado (notificaciones push con sw.js) ---------- */
+const pushSoportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+let registroSW = null;
+function agenteNavegador() {
+  const u = navigator.userAgent, nav = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : 'Navegador';
+  const so = /Windows/.test(u) ? 'Windows' : /Mac OS/.test(u) ? 'Mac' : /Android/.test(u) ? 'Android' : /Linux/.test(u) ? 'Linux' : '';
+  return `${nav}${so ? ` en ${so}` : ''} · activado el ${fechaCorta(new Date().toISOString())}`;
+}
+function base64urlABytes(t) {
+  const s = atob(String(t).replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(t).length + 3) % 4));
+  return Uint8Array.from(s, c => c.charCodeAt(0));
+}
+async function registrarServiceWorker() {
+  if (!pushSoportado()) return null;
+  if (registroSW) return registroSW;
+  try { registroSW = await navigator.serviceWorker.register('./sw.js', { scope: './' }); await navigator.serviceWorker.ready; return registroSW; }
+  catch (e) { return null; }
+}
+/* Activa (o vuelve a ligar a esta cuenta) los avisos en esta computadora. silencioso = sin pedir permiso ni mostrar errores. */
+async function activarPush({ silencioso = false } = {}) {
+  const p = estado.push;
+  try {
+    if (!pushSoportado()) throw new Error('Este navegador no permite avisos con el aplicativo cerrado. Usa Chrome o Edge actualizados.');
+    const reg = await registrarServiceWorker();
+    if (!reg) throw new Error('Falta subir sw.js al repositorio de GitHub (paso 4 de la guía).');
+    if (Notification.permission !== 'granted') {
+      if (silencioso) return false;
+      const r = await Notification.requestPermission();
+      if (r !== 'granted') throw new Error('No se dio permiso. Para activarlo: clic en el candado junto a la dirección → Notificaciones → Permitir, y recarga la página.');
+    }
+    const publica = await DataService.clavePush();
+    let sus = await reg.pushManager.getSubscription();
+    if (sus) { // si la llave del servidor cambió, se vuelve a suscribir
+      const actual = sus.options && sus.options.applicationServerKey ? new Uint8Array(sus.options.applicationServerKey) : null, nueva = base64urlABytes(publica);
+      if (actual && (actual.length !== nueva.length || actual.some((b, i) => b !== nueva[i]))) { await sus.unsubscribe(); sus = null; }
+    }
+    if (!sus) sus = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: base64urlABytes(publica) });
+    await DataService.guardarSuscripcionPush(sus.toJSON());
+    p.activo = true; p.error = null; render();
+    if (!silencioso) agregarAviso('exito', 'Listo: esta computadora recibirá los avisos de archivos nuevos aunque el aplicativo esté cerrado, mientras el navegador esté abierto.');
+    return true;
+  } catch (e) {
+    p.activo = false; p.error = e.message; render();
+    if (!silencioso) agregarAviso('error', e.message);
+    return false;
+  }
+}
+function iniciarPush() {
+  if (!pushSoportado()) return;
+  if (!estado.push.escuchando) {
+    estado.push.escuchando = true;
+    navigator.serviceWorker.addEventListener('message', ev => {
+      const m = ev.data || {};
+      if (m.tipo === 'aviso-push' && estado.vista === 'corte' && typeof cargarCorte === 'function') cargarCorte({ silencioso: true });
+      if (m.tipo === 'abrir-corte' && estado.sesion && estado.sesion.rol_id === ROLES.OPERADOR) irA('corte');
+    });
+  }
+  if (Notification.permission === 'granted') activarPush({ silencioso: true }); // liga esta computadora a quien acaba de entrar
+}
+function programarAvisoOperadores() { conRetraso('aviso-operadores', enviarAvisosOperadores, 8000); }
+async function enviarAvisosOperadores() {
+  try {
+    const r = await DataService.avisarOperadores();
+    if (!r || !r.avisos || !r.avisos.length) return;
+    let correos = 0;
+    if (driveListo()) await Promise.all(r.avisos.map(id => llamarDrive('avisar_operadores', { aviso_id: id })
+      .then(x => { if (x && x.enviado) correos++; })
+      .catch(e => registrarError(`Correo a operadores (aviso ${id}): ${e.message}`, 'avisos'))));
+    const partes = [r.enviados ? `notificación enviada a ${r.enviados === 1 ? '1 computadora' : `${r.enviados} computadoras`}` : null,
+      correos ? `se mandaron ${correos === 1 ? '1 correo' : `${correos} correos`}` : null,
+      r.sin_activar ? `${r.sin_activar} ${r.sin_activar === 1 ? 'operador no tiene' : 'operadores no tienen'} los avisos activados` : null,
+      r.fallidos ? `${r.fallidos} ${r.fallidos === 1 ? 'notificación falló' : 'notificaciones fallaron'}` : null].filter(Boolean);
+    agregarAviso(r.fallidos ? 'error' : 'exito', `Aviso a operadores: ${partes.join(' · ') || 'listo'}.${puede(estado.sesion.rol_id, 'administrar') ? ' El detalle está en Administración → Avisos a operadores.' : ''}`, { registrar: false });
+    if (r.fallidos) registrarError(`Aviso a operadores: ${r.fallidos} notificaciones fallaron (avisos ${r.avisos.join(', ')}).`, 'avisos');
+  } catch (e) { registrarError(`No se pudo avisar a los operadores: ${e.message}`, 'avisos'); }
+}
+function TarjetaAvisosPush() {
+  const p = estado.push;
+  if (p.activo || !estado.sesion) return null;
+  const bloqueado = 'Notification' in window && Notification.permission === 'denied';
+  return h('div', { class: 'flex flex-wrap items-center gap-3 rounded-md border border-[#E9D29B] bg-[#FFF8E6] px-4 py-3 text-sm text-[#5C4410] dark:border-[#5C4A1F] dark:bg-[#2A2414] dark:text-[#F0D9A0]', role: 'status' },
+    icono('campana', 'w-5 h-5 shrink-0'),
+    h('div', { class: 'min-w-0 flex-1' },
+      h('p', { class: 'font-semibold' }, 'Activa los avisos en esta computadora'),
+      h('p', null, bloqueado ? 'Las notificaciones están bloqueadas en este navegador. Haz clic en el candado junto a la dirección → Notificaciones → Permitir, y recarga la página.'
+        : 'Te llegará una notificación de Windows cuando ingeniería suba o corrija archivos de tu área, aunque el aplicativo esté cerrado. Solo hay que dejar el navegador abierto.'),
+      p.error && !bloqueado ? h('p', { class: 'mt-1 text-xs' }, p.error) : null),
+    bloqueado ? null : h('button', { type: 'button', class: CLS.btnPrimario, onClick: () => activarPush() }, icono('campana', 'w-4 h-4'), 'Activar avisos'));
+}
+
 /* ---------- Avisos: dentro del aplicativo y, si se permite, como notificación del sistema ---------- */
 function permisoAvisos() { return 'Notification' in window ? Notification.permission : 'no_soportado'; }
 async function activarAvisosNavegador() {
   if (!('Notification' in window)) { agregarAviso('error', 'Este navegador no permite notificaciones. Los avisos seguirán apareciendo dentro del aplicativo.'); return; }
+  if (pushSoportado()) { await activarPush(); return; }
   const r = await Notification.requestPermission();
   agregarAviso(r === 'granted' ? 'exito' : 'error', r === 'granted' ? 'Listo: esta computadora mostrará los avisos aunque el aplicativo esté en otra pestaña o minimizado.' : 'No se dio permiso. Puedes activarlo después desde el candado junto a la dirección del navegador.');
   render();
 }
 function notificar(titulo, cuerpo) {
   agregarAviso('exito', `${titulo}: ${cuerpo}`);
-  try { if (permisoAvisos() === 'granted' && document.visibilityState !== 'visible') new Notification(titulo, { body: cuerpo, tag: titulo }); } catch (e) { /* sin notificaciones */ }
+  const llegaPorPush = estado.push.activo && estado.sesion && estado.sesion.rol_id === ROLES.OPERADOR && /Archivos de corte|Prototipo por cortar/.test(titulo);
+  try { if (!llegaPorPush && permisoAvisos() === 'granted' && document.visibilityState !== 'visible') new Notification(titulo, { body: cuerpo, tag: titulo }); } catch (e) { /* sin notificaciones */ }
 }
 function BotonActivarAvisos() {
   if (permisoAvisos() !== 'default') return null;
@@ -4982,12 +5111,12 @@ function VistaAdministracion() {
   if (!puede(estado.sesion.rol_id, 'administrar')) return h('section', null, EncabezadoVista('Administración', null, null), EstadoSinPermiso());
   const a = estado.admin;
   const pendientes = estado.pendientes;
-  const pestanas = [['skus', 'SKUs'], ['usuarios', pendientes ? `Usuarios (${pendientes} por aprobar)` : 'Usuarios'], ['familias', 'Familias'], ['lineas', 'Líneas'], ['entregables', 'Entregables'], ['corte', 'Corte'], ...(tiposTecnicos().length ? [['doctec', 'Documentación técnica']] : []), ['estado', 'Estado del sistema']];
-  const datos = { skus: a.skus, usuarios: a.usuarios, familias: a.familias, lineas: a.lineas, entregables: a.entregables, corte: a.corte ? [a.corte] : null, doctec: a.doctec ? [a.doctec] : null, estado: a.estado ? [a.estado] : null }[a.pestana];
+  const pestanas = [['skus', 'SKUs'], ['usuarios', pendientes ? `Usuarios (${pendientes} por aprobar)` : 'Usuarios'], ['familias', 'Familias'], ['lineas', 'Líneas'], ['entregables', 'Entregables'], ['corte', 'Corte'], ...(tiposTecnicos().length ? [['doctec', 'Documentación técnica']] : []), ['avisos', 'Avisos a operadores'], ['estado', 'Estado del sistema']];
+  const datos = { skus: a.skus, usuarios: a.usuarios, familias: a.familias, lineas: a.lineas, entregables: a.entregables, corte: a.corte ? [a.corte] : null, doctec: a.doctec ? [a.doctec] : null, avisos: a.avisos ? [a.avisos] : null, estado: a.estado ? [a.estado] : null }[a.pestana];
   let contenido;
   if (a.error) contenido = EstadoError(a.error, cargarAdmin);
   else if (!datos || (a.cargando && !datos.length)) contenido = EstadoCargando('Cargando…', 6);
-  else contenido = { skus: AdminSkus, usuarios: AdminUsuarios, familias: AdminFamilias, lineas: AdminLineas, entregables: AdminEntregables, corte: AdminCorte, doctec: AdminDocTec, estado: AdminEstado }[a.pestana]();
+  else contenido = { skus: AdminSkus, usuarios: AdminUsuarios, familias: AdminFamilias, lineas: AdminLineas, entregables: AdminEntregables, corte: AdminCorte, doctec: AdminDocTec, avisos: AdminAvisos, estado: AdminEstado }[a.pestana]();
   return h('section', null,
     EncabezadoVista('Administración', 'Alta de SKUs, acceso de las personas y catálogos del aplicativo.', null),
     h('div', { class: 'mb-4 flex gap-1 border-b border-[#D5DBE2] dark:border-[#2E3A48]', role: 'tablist' }, pestanas.map(([id, t]) => h('button', {
@@ -5393,6 +5522,7 @@ function VistaCorteOperador() {
               c.descargando === String(d.version_id) ? [Spinner('w-4 h-4'), 'Descargando…'] : [icono('descarga'), 'Descargar']))))))) : null);
   }));
   return h('section', { class: 'space-y-5' },
+    TarjetaAvisosPush(),
     AvisoCambiosOperador(),
     PrototiposOperador(),
     EncabezadoVista(`Archivos de corte · ${s.maquina.area}`, `Máquina ${s.maquina.nombre}. Solo aparecen las versiones vigentes. Elige un SKU para ver sus piezas, descárgalas, cópialas a la USB y verifícalas antes de cortar.`, null),
@@ -6820,6 +6950,91 @@ async function actualizarEspacioEstado() { // ya no hace falta: el espacio llega
   try { const c = await DataService.contarDrive(); e.espacio = { ok: true, datos: { cuenta: c }, cargando: false, fecha: c.fecha }; }
   catch (err) { e.espacio = { ...e.espacio, cargando: false, error: err.message }; }
   if (estado.admin.estado === e) render();
+}
+function AdminAvisos() {
+  const d = estado.admin.avisos;
+  if (d.falta) return EstadoVacio({ titulo: 'Falta instalar los avisos a operadores', texto: 'Ejecuta actualizacion_avisos_operadores.sql en Supabase (paso 1 de la guía).', accion: null });
+  const hora = t => t ? new Date(t).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : null;
+  const marca = (ok, texto, malo) => h('span', { class: `inline-flex items-center gap-1 whitespace-nowrap text-xs ${ok ? 'text-[#1E7A46] dark:text-[#5BC489]' : malo ? 'font-medium text-[#B42318] dark:text-[#F97066]' : 'text-[#5B6675] dark:text-[#9AA7B6]'}` },
+    ok ? icono('check', 'w-3.5 h-3.5') : null, texto);
+  const ops = d.operadores || [];
+  const tablaOperadores = h('div', { class: `${CLS.panel} overflow-x-auto` },
+    h('table', { class: 'w-full text-left text-sm' },
+      h('thead', { class: 'bg-[#F4F6F8] text-xs uppercase text-[#5B6675] dark:bg-[#1C2530] dark:text-[#9AA7B6]' },
+        h('tr', null, ['Operador', 'Máquina', 'Correo de la cuenta', 'Notificación de Windows'].map(t => h('th', { class: 'px-3 py-2 font-semibold' }, t)))),
+      h('tbody', { class: 'divide-y divide-[#E3E7EC] dark:divide-[#26313D]' }, !ops.length ? h('tr', null, h('td', { colspan: '4', class: 'px-3 py-4 text-center text-[#5B6675]' }, 'No hay operadores activos con máquina asignada.'))
+        : ops.map(o => h('tr', null,
+          h('td', { class: 'px-3 py-2 font-medium' }, o.nombre),
+          h('td', { class: 'px-3 py-2' }, o.maquina ? `${o.maquina} · ${o.area}` : marca(false, 'Sin máquina: no recibe avisos', true)),
+          h('td', { class: 'px-3 py-2 text-xs' }, o.correo || '—'),
+          h('td', { class: 'px-3 py-2' }, o.computadoras
+            ? marca(!o.ultimo_error, o.ultimo_error ? `Activos, con error: ${o.ultimo_error}` : `Activos en ${o.computadoras === 1 ? '1 computadora' : `${o.computadoras} computadoras`}${o.ultimo_ok_en ? ` · último envío ${hora(o.ultimo_ok_en)}` : ''}`, !!o.ultimo_error)
+            : marca(false, 'Sin activar: que entre al aplicativo en su computadora y presione "Activar avisos"', true)))))));
+  const porAviso = new Map();
+  for (const x of d.destinos || []) {
+    if (!porAviso.has(x.aviso_id)) porAviso.set(x.aviso_id, new Map());
+    const m = porAviso.get(x.aviso_id), clave = x.usuario_id || `correo:${x.correo}`;
+    if (!m.has(clave)) m.set(clave, { nombre: x.operador_nombre || x.correo, maquina: x.operador_nombre ? x.maquina_nombre : null, push: [], correo: null, descargo_en: null, cuenta: !!x.usuario_id });
+    const o = m.get(clave); if (x.canal === 'push') o.push.push(x); else o.correo = x; if (x.descargo_en) o.descargo_en = x.descargo_en;
+    if (x.canal === 'correo' && x.correo && o.nombre !== x.correo) o.maquina = [o.maquina, x.correo].filter(Boolean).join(' · ');
+  }
+  const celdaPush = lista => {
+    if (!lista.length) return marca(false, '—');
+    return h('div', { class: 'space-y-0.5' }, lista.map(x => x.estado === 'sin_activar' ? marca(false, 'No tiene los avisos activados', true)
+      : x.estado === 'fallo' ? h('span', { class: 'block text-xs font-medium text-[#B42318] dark:text-[#F97066]', title: x.agente || '' }, `Falló: ${x.error || 'sin detalle'}`)
+      : x.estado === 'pendiente' ? marca(false, 'Pendiente de envío')
+      : h('div', { class: 'flex flex-col', title: x.agente || '' }, marca(true, `Enviada ${hora(x.enviado_en)}`), x.recibido_en ? marca(true, `En pantalla ${hora(x.recibido_en)}`) : marca(false, 'Sin confirmación de la computadora todavía'))));
+  };
+  const avisos = d.avisos || [], esJefe = puede(estado.sesion.rol_id, 'administrar');
+  const guardarArea = async (a, i) => {
+    const el = document.getElementById(`av-correos-${a.id}`); if (!el) return;
+    try { a.correos_aviso = await DataService.guardarCorreosArea(a.id, el.value); agregarAviso('exito', `Se guardaron los correos de ${a.nombre}.`); }
+    catch (e) { agregarAviso('error', e.message, { registrar: false }); }
+    render();
+  };
+  const tablaAreas = h('div', { class: `${CLS.panel} divide-y divide-[#E3E7EC] dark:divide-[#26313D]` }, (d.areas || []).map((a, i) => h('div', { class: 'flex flex-wrap items-end gap-2 px-4 py-3' },
+    h('div', { class: 'w-40' }, h('p', { class: 'text-sm font-semibold' }, a.nombre), h('p', { class: 'text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, `${a.operadores} ${a.operadores === 1 ? 'operador' : 'operadores'}`)),
+    h('div', { class: 'min-w-[16rem] flex-1' },
+      h('label', { for: `av-correos-${a.id}`, class: 'block text-[11px] font-medium text-[#5B6675] dark:text-[#9AA7B6]' }, 'Correos que reciben el aviso (separados por coma)'),
+      h('input', { id: `av-correos-${a.id}`, class: `${CLS.input} py-1 text-sm`, value: a.correos_aviso || '', disabled: !esJefe, placeholder: 'Sin lista: se usa el correo de cada operador del área' })),
+    esJefe ? h('button', { type: 'button', class: CLS.btnChico, onClick: () => guardarArea(a, i) }, 'Guardar') : null)));
+  return h('div', { class: 'space-y-6' },
+    h('section', { class: 'space-y-2' },
+      h('h3', { class: 'text-base font-semibold' }, 'Correos por área'),
+      h('p', { class: 'text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, 'Cada aviso manda un correo a la lista de su área, con copia a calidad e ingeniería (la copia se configura en el intermediario de Google).'),
+      tablaAreas),
+    h('section', { class: 'space-y-2' },
+      h('h3', { class: 'text-base font-semibold' }, 'Operadores y notificación de Windows'),
+      h('p', { class: 'text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, 'La notificación le llega a cada cuenta de operador del área en las computadoras donde activó los avisos.'),
+      tablaOperadores),
+    h('section', { class: 'space-y-3' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+        h('h3', { class: 'text-base font-semibold' }, 'Avisos enviados (últimos 50)'),
+        h('button', { type: 'button', class: CLS.btnChico, onClick: cargarAdmin }, icono('deshacer', 'w-3.5 h-3.5'), 'Actualizar')),
+      h('p', { class: 'text-sm text-[#5B6675] dark:text-[#9AA7B6]' }, '"En pantalla" lo confirma la computadora del operador al mostrar la notificación. "Abierto" es cuando hizo clic en ella, y "Descargó" cuando bajó del aplicativo alguna de las piezas del aviso.'),
+      !avisos.length ? EstadoVacio({ titulo: 'Todavía no se ha enviado ningún aviso', texto: 'Se envían solos cuando ingeniería sube o corrige archivos de corte, o manda a cortar un prototipo.', accion: null })
+        : avisos.map(a => {
+          const filas = [...(porAviso.get(a.id) || new Map()).values()];
+          return h('article', { class: `${CLS.panel} overflow-hidden` },
+            h('div', { class: 'px-4 py-3' },
+              h('p', { class: 'text-sm font-semibold' }, `${a.titulo} · ${a.area_nombre || ''}`),
+              h('p', { class: 'text-sm' }, a.cuerpo),
+              h('p', { class: 'text-xs text-[#5B6675] dark:text-[#9AA7B6]' }, `${hora(a.created_at)} · subió ${a.creado_por_nombre || '—'}`)),
+            h('div', { class: 'overflow-x-auto border-t border-[#E3E7EC] dark:border-[#26313D]' }, h('table', { class: 'w-full text-left text-sm' },
+              h('thead', { class: 'bg-[#F4F6F8] text-xs uppercase text-[#5B6675] dark:bg-[#1C2530] dark:text-[#9AA7B6]' },
+                h('tr', null, ['Operador o correo', 'Notificación de Windows', 'Abierto', 'Correo', 'Descargó'].map(t => h('th', { class: 'px-3 py-1.5 font-semibold' }, t)))),
+              h('tbody', { class: 'divide-y divide-[#E3E7EC] dark:divide-[#26313D]' }, !filas.length ? h('tr', null, h('td', { colspan: '5', class: 'px-3 py-3 text-[#B42318]' }, 'No había operadores activos en esta área.'))
+                : filas.map(o => {
+                  const abierto = o.push.find(x => x.abierto_en);
+                  return h('tr', null,
+                    h('td', { class: 'px-3 py-2 font-medium' }, o.nombre || '—', o.maquina ? h('span', { class: 'block text-xs font-normal text-[#5B6675] dark:text-[#9AA7B6]' }, o.maquina) : null),
+                    h('td', { class: 'px-3 py-2' }, o.cuenta || o.push.length ? celdaPush(o.push) : marca(false, '—')),
+                    h('td', { class: 'px-3 py-2' }, abierto ? marca(true, hora(abierto.abierto_en)) : marca(false, '—')),
+                    h('td', { class: 'px-3 py-2' }, !o.correo ? marca(false, 'No está en la lista del área') : o.correo.estado === 'enviado' ? marca(true, `Enviado ${hora(o.correo.enviado_en)}`)
+                      : o.correo.estado === 'fallo' ? marca(false, `Falló: ${o.correo.error || ''}`, true) : marca(false, 'Pendiente')),
+                    h('td', { class: 'px-3 py-2' }, a.tipo !== 'archivos' || !o.cuenta ? marca(false, a.tipo !== 'archivos' ? 'No aplica' : '—') : o.descargo_en ? marca(true, hora(o.descargo_en)) : marca(false, 'Todavía no')));
+                })))));
+        })));
 }
 function AdminEstado() {
   const e = estado.admin.estado; if (!e) return EstadoCargando('Revisando…', 4);
