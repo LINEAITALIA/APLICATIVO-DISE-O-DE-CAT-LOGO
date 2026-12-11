@@ -1,19 +1,10 @@
 {
-  "version": "4.10.12",
+  "version": "4.10.13",
   "minVersion": "4.0.0",
-  "url": "https://raw.githubusercontent.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.12.html",
+  "url": "https://raw.githubusercontent.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.13.html",
   "notes": [
-    "Llaves con inicio («desde») y llegada («llega»), en segundos del paso.",
-    "Línea de tiempo en el editor: fases, cámaras y llaves por pieza; clic para ir, arrastrar para cambiar tiempos, línea guía y altura ajustable.",
-    "Cámara de cada fase: cambio en un segundo, al terminar la fase o al empezar/terminar una llave; la animación espera a que llegue.",
-    "Duración de cada fase sin ajustes proporcionales; cada paso dura al menos hasta mostrar su última fase.",
-    "⇹ Alinear para el ensamble: en fila, acercar a su unión y por herrajes (piezas curvas incluidas), moviendo juntas las piezas unidas o ensambles.",
-    "🏁 A su lugar también agrega una llave.",
-    "Cuadrícula blanca en el suelo (▦ / tecla G), solo en el editor.",
-    "Modo oscuro: fondo azul en el editor y el Composer; instructivo final con modo oscuro opcional (mismos colores, formato propio o estilos ya hechos) y vista previa clara/oscura.",
-    "Barra de herramientas en una sola fila; sin barra de leyenda en Ajustar pasos.",
-    "Celular: se respetan los acercamientos de las cámaras de fase.",
-    "Último paso (mueble terminado) sin animación; cajas naranjas ajustadas a la pieza.",
+    "Línea de tiempo: los movimientos automáticos del programa aparecen en gris (barra y ◇). Clic o arrastrar el ◇ lo convierte en llave propia, con la misma posición final, para ajustarlo.",
+    "Módulos: «+ Módulo» → «📂 Desde un archivo .json» crea un módulo nuevo con una copia de otro instructivo (impreso, piezas y herrajes, modelo 3D y pasos 3D). El archivo original no se modifica; si tenía varios módulos, entran todos.",
     "Ayuda actualizada."
   ]
 }
