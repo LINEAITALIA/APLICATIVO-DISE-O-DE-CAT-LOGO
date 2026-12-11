@@ -1,6 +1,19 @@
 {
-  "version": "4.10.11",
+  "version": "4.10.12",
   "minVersion": "4.0.0",
-  "url": "https://github.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/raw/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone.html",
-  "notes": "Recuadro de paso en la hoja de continuación; E/W borran; llaves de inicio exactas; «a su lugar desde la última llave»; reordenar fases; varias cámaras por fase con inicio y fin; transiciones de cámara sin cortes; las piezas ya no atraviesan otras al entrar; llave Allen en todas las hojas de datos."
+  "url": "https://raw.githubusercontent.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.12.html",
+  "notes": [
+    "Llaves con inicio («desde») y llegada («llega»), en segundos del paso.",
+    "Línea de tiempo en el editor: fases, cámaras y llaves por pieza; clic para ir, arrastrar para cambiar tiempos, línea guía y altura ajustable.",
+    "Cámara de cada fase: cambio en un segundo, al terminar la fase o al empezar/terminar una llave; la animación espera a que llegue.",
+    "Duración de cada fase sin ajustes proporcionales; cada paso dura al menos hasta mostrar su última fase.",
+    "⇹ Alinear para el ensamble: en fila, acercar a su unión y por herrajes (piezas curvas incluidas), moviendo juntas las piezas unidas o ensambles.",
+    "🏁 A su lugar también agrega una llave.",
+    "Cuadrícula blanca en el suelo (▦ / tecla G), solo en el editor.",
+    "Modo oscuro: fondo azul en el editor y el Composer; instructivo final con modo oscuro opcional (mismos colores, formato propio o estilos ya hechos) y vista previa clara/oscura.",
+    "Barra de herramientas en una sola fila; sin barra de leyenda en Ajustar pasos.",
+    "Celular: se respetan los acercamientos de las cámaras de fase.",
+    "Último paso (mueble terminado) sin animación; cajas naranjas ajustadas a la pieza.",
+    "Ayuda actualizada."
+  ]
 }
