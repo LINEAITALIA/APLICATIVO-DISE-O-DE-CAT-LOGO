@@ -1,12 +1,12 @@
 {
-  "version": "4.10.22",
+  "version": "4.10.23",
   "minVersion": "4.0.0",
-  "url": "https://raw.githubusercontent.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.22.html",
+  "url": "https://raw.githubusercontent.com/LINEAITALIA/APLICATIVO-DISE-O-DE-CAT-LOGO/Instructivo/Generador%20de%20instructivos%20HTML/github/generador-instructivos/Instructivo-standalone-4.10.23.html",
   "notes": [
-    "Instructivo 3D: los herrajes propios de una pieza que se compra ya armada o se arma previamente (p. ej. los tornillos dentro de las mamparas) ya no se piden ni se señalan en los pasos.",
-    "Una pieza que queda metida en otra (p. ej. el grommet en el barreno de la cubierta) entra por arriba: espera fuera, sube, pasa por encima y baja a su lugar; ya no se desliza a través de la cubierta.",
-    "Herrajes que entran por abajo: la cámara mira desde el frente del mueble y no por detrás (donde tapan las mamparas).",
-    "Al unir, la pieza espera fuera de la silueta solo de la pieza que le queda encima o debajo, no de todo el ensamble.",
-    "Incluye 4.10.21."
+    "Instructivo 3D: al alejar el zoom o con la vista inclinada ya no se ven piezas que están detrás o debajo de otras, como la placa bajo la lámina de electrificación. La profundidad se ajusta a lo que se ve en cada momento, se pide la de 24 bits, las aristas se adelantan solo 0.35 mm y las caras ya no se empujan hacia atrás.",
+    "Las puntas de pija que llegan justo a la cara de una pieza ya no asoman. En las piezas tapizadas (nombre con «TAPIZ»), los barrenos chicos de la cara se dibujan cerrados; el modelo 3D se rehace solo al abrir.",
+    "Composer (aristas vectoriales de las imágenes): las líneas ocultas se calculan con la profundidad exacta de la superficie y con tolerancias en milímetros. Ya no se cuelan la placa ni las puntas de pija; para actualizar las imágenes ya hechas, vuelve a generarlas.",
+    "Se dibujan las dos caras de cada superficie, así una cara del STEP con el sentido invertido ya no deja ver lo de atrás.",
+    "Incluye 4.10.22."
   ]
 }
